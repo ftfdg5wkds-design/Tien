@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema profesional para electricistas que quieren escalar su oficio a nivel empresa. Clientes todos los días, firma habilitante incluida y software de cotización profesional.">
+  <title>Soluciones Eléctricas – De Electricista Estancado a Empresario con Estructura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #0d2461;
+      --navy-dark:  #081640;
+      --blue:       #1a3d9e;
+      --orange:     #f07520;
+      --orange-dk:  #d4621a;
+      --light-bg:   #eef3ff;
+      --white:      #ffffff;
+      --text:       #0a1628;
+      --muted:      #64748b;
+      --border:     #e2e8f0;
+      --green:      #22c55e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      position: sticky; top: 0; z-index: 200;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 16px rgba(13,36,97,.08);
+    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: var(--navy); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .logo-title { font-size: 13px; font-weight: 800; color: var(--navy); letter-spacing: .3px; line-height: 1.2; }
+    .logo-sub   { font-size: 10px; color: var(--muted); letter-spacing: 1px; font-weight: 500; }
+    .header-btn {
+      background: var(--orange); color: #fff; border: none;
+      padding: 10px 16px; border-radius: 8px;
+      font-size: 12px; font-weight: 800; letter-spacing: .5px;
+      cursor: pointer; text-decoration: none; white-space: nowrap;
+      transition: background .2s, transform .2s;
+    }
+    .header-btn:hover { background: var(--orange-dk); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(155deg, #060e2b 0%, #0d2461 45%, #1a3d9e 100%);
+      position: relative; overflow: hidden;
+      padding: 64px 24px 80px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 60%, rgba(240,117,32,.12) 0%, transparent 55%),
+        radial-gradient(circle at 85% 15%, rgba(255,255,255,.04) 0%, transparent 45%);
+    }
+    .hero-glow {
+      position: absolute; top: -30%; right: -15%;
+      width: 480px; height: 480px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(240,117,32,.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      color: rgba(255,255,255,.9);
+      padding: 8px 14px; border-radius: 100px;
+      font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 24px; backdrop-filter: blur(8px);
+      position: relative;
+    }
+    .badge-dot {
+      width: 7px; height: 7px;
+      background: var(--orange); border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%      { opacity:.4; transform:scale(1.4); }
+    }
+    .hero h1 {
+      font-size: 38px; font-weight: 900; color: #fff;
+      line-height: 1.08; letter-spacing: -1px;
+      margin-bottom: 20px; position: relative;
+    }
+    .hero h1 .accent { color: var(--orange); }
+    .hero-sub {
+      font-size: 16px; color: rgba(255,255,255,.78);
+      line-height: 1.75; margin-bottom: 36px; position: relative;
+    }
+    .hero-ctas { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; position: relative; }
+    .btn-main {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--orange); color: #fff;
+      padding: 18px 28px; border-radius: 12px;
+      font-size: 15px; font-weight: 900; letter-spacing: .5px; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer; width: 100%;
+      box-shadow: 0 6px 24px rgba(240,117,32,.45);
+      transition: all .3s;
+    }
+    .btn-main:hover { background: var(--orange-dk); transform: translateY(-2px); box-shadow: 0 10px 36px rgba(240,117,32,.55); }
+    .btn-ghost {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: transparent; color: rgba(255,255,255,.82);
+      padding: 16px 28px; border-radius: 12px;
+      font-size: 14px; font-weight: 600; letter-spacing: .3px;
+      text-decoration: none; border: 1.5px solid rgba(255,255,255,.28);
+      cursor: pointer; width: 100%; transition: all .3s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.5); }
+    .hero-trust { display: flex; flex-direction: column; gap: 9px; position: relative; }
+    .trust-row  { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,.65); font-size: 12px; font-weight: 500; letter-spacing: .4px; }
+
+    /* ── PROOF BAR ── */
+    .proof-bar {
+      background: var(--navy); border-bottom: 3px solid var(--orange);
+      padding: 14px 20px;
+      display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+    }
+    .stars { display: flex; gap: 2px; }
+    .proof-bar p { color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .3px; text-align: center; }
+    .proof-bar strong { color: var(--orange); }
+
+    /* ── STATS ── */
+    .stats-sec { background: #fff; padding: 48px 24px; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .stat-card {
+      text-align: center; padding: 22px 12px;
+      border-radius: 14px; background: var(--light-bg);
+      border: 1px solid #d8e5ff;
+    }
+    .stat-num {
+      font-size: 34px; font-weight: 900; color: var(--navy);
+      display: block; line-height: 1; margin-bottom: 6px;
+    }
+    .stat-lbl { font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 1.2px; text-transform: uppercase; }
+
+    /* ── SHARED ── */
+    section { padding: 64px 24px; }
+    .sec-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--navy); color: #fff;
+      padding: 6px 14px; border-radius: 100px;
+      font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .sec-badge.orange { background: var(--orange); }
+    .sec-title {
+      font-size: 29px; font-weight: 900; color: var(--navy);
+      line-height: 1.12; letter-spacing: -.5px; margin-bottom: 10px;
+    }
+    .sec-title .accent { color: var(--orange); }
+    .sec-sub  { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 32px; }
+    .divider  { width: 48px; height: 4px; background: var(--orange); border-radius: 2px; margin: 14px 0 28px; }
+
+    /* ── PROBLEM SECTION ── */
+    .problem-sec { background: #fafbff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .problem-list { display: flex; flex-direction: column; gap: 14px; }
+    .problem-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 18px; border-radius: 14px;
+      background: #fff; border: 1.5px solid #ffe4d3;
+    }
+    .prob-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: #fff4ef; border: 1.5px solid #ffd0b5;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-size: 20px;
+    }
+    .problem-item h4 { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .problem-item p  { font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .problem-bridge {
+      margin-top: 28px; padding: 22px;
+      background: var(--navy); border-radius: 16px; text-align: center;
+    }
+    .problem-bridge p { color: rgba(255,255,255,.85); font-size: 15px; line-height: 1.6; }
+    .problem-bridge strong { color: var(--orange); }
+
+    /* ── PACK COMPLETO ── */
+    .pack-sec { background: #fff; }
+    .features-grid { display: flex; flex-direction: column; gap: 14px; }
+    .feature-card {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 20px; border-radius: 14px;
+      border: 1.5px solid var(--border); background: #fff;
+      transition: all .3s;
+    }
+    .feature-card:hover { border-color: var(--blue); box-shadow: 0 8px 28px rgba(13,36,97,.1); transform: translateY(-2px); }
+    .feature-card.hi    { border-color: var(--orange); background: linear-gradient(135deg,#fff9f5 0%,#fff 100%); }
+    .f-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      background: var(--navy);
+    }
+    .f-icon.orange { background: var(--orange); }
+    .feature-card h3 { font-size: 13px; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: .3px; margin-bottom: 6px; }
+    .feature-card h3.orange { color: var(--orange); }
+    .feature-card p  { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+
+    /* ── COTIZACIÓN 4 PASOS ── */
+    .quote-sec { background: var(--light-bg); }
+    .steps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .step-card {
+      background: #fff; border-radius: 14px; padding: 22px 14px;
+      text-align: center; border: 1.5px solid #d8e5ff;
+      transition: box-shadow .3s;
+    }
+    .step-card:hover { box-shadow: 0 6px 20px rgba(13,36,97,.1); }
+    .step-num {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--navy); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 800; margin: 0 auto 12px;
+    }
+    .step-card:last-child .step-num { background: var(--orange); }
+    .step-card h4 { font-size: 12px; font-weight: 800; color: var(--navy); letter-spacing: .5px; text-transform: uppercase; }
+    .step-card:last-child h4 { color: var(--orange); }
+    .step-card p  { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+    .quote-highlight {
+      margin-top: 24px; background: var(--navy); border-radius: 16px;
+      padding: 24px; text-align: center;
+    }
+    .quote-highlight span { font-size: 48px; font-weight: 900; color: var(--orange); display: block; line-height: 1; }
+    .quote-highlight p { color: rgba(255,255,255,.8); font-size: 14px; margin-top: 6px; }
+
+    /* ── TRABAJOS MAYOR VALOR ── */
+    .jobs-sec { background: #fff; }
+    .jobs-intro {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      border-radius: 16px; padding: 28px 24px; margin-bottom: 28px;
+    }
+    .jobs-intro h3 { font-size: 20px; font-weight: 900; color: #fff; margin-bottom: 8px; line-height: 1.2; }
+    .jobs-intro p  { font-size: 14px; color: rgba(255,255,255,.75); line-height: 1.6; }
+    .jobs-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .job-tag {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+      color: rgba(255,255,255,.9); padding: 6px 12px;
+      border-radius: 100px; font-size: 12px; font-weight: 600;
+    }
+    .jobs-label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+    .jobs-list  { display: flex; flex-direction: column; }
+    .job-row {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 16px 0; border-bottom: 1px solid var(--border);
+    }
+    .job-row:last-child { border-bottom: none; }
+    .job-check {
+      width: 28px; height: 28px; border-radius: 6px; background: var(--navy);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+    }
+    .job-row h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+    .job-row p  { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .footer-note {
+      margin-top: 24px; padding: 16px 20px;
+      background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 12px;
+      font-size: 13px; color: #166534; font-weight: 600; text-align: center;
+    }
+
+    /* ── CONTENIDO DEL SISTEMA ── */
+    .content-sec { background: var(--light-bg); }
+    .content-list { display: flex; flex-direction: column; gap: 14px; }
+    .content-card {
+      background: #fff; border-radius: 16px;
+      border: 1.5px solid #d8e5ff; overflow: hidden;
+      transition: box-shadow .3s;
+    }
+    .content-card:hover { box-shadow: 0 8px 28px rgba(13,36,97,.1); }
+    .content-bar { height: 4px; background: var(--navy); }
+    .content-bar.orange { background: var(--orange); }
+    .content-body { padding: 20px; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 100px;
+      font-size: 11px; font-weight: 700; letter-spacing: .5px; margin-bottom: 10px;
+    }
+    .tag-pdf   { background: #e0f2fe; color: #0369a1; }
+    .tag-bonus { background: #dcfce7; color: #166534; }
+    .content-card h3 { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 8px; line-height: 1.3; }
+    .content-card p  { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+    .content-note    { font-size: 11px; color: var(--muted); margin-top: 8px; font-style: italic; }
+
+    /* ── RESULTADOS ── */
+    .results-sec { background: linear-gradient(160deg, #060e2b 0%, #0d2461 60%, #1a3d9e 100%); }
+    .results-sec .sec-title { color: #fff; }
+    .results-sec .sec-sub   { color: rgba(255,255,255,.65); }
+    .results-nums { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 32px; }
+    .r-card {
+      text-align: center; padding: 18px 8px;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+    }
+    .r-num  { font-size: 26px; font-weight: 900; color: var(--orange); display: block; margin-bottom: 4px; }
+    .r-lbl  { font-size: 9px; color: rgba(255,255,255,.55); letter-spacing: 1px; text-transform: uppercase; font-weight: 700; }
+    .r-checks { display: flex; flex-direction: column; gap: 14px; }
+    .r-check  { display: flex; align-items: flex-start; gap: 12px; }
+    .r-check-icon {
+      width: 26px; height: 26px;
+      background: rgba(240,117,32,.15); border: 1.5px solid var(--orange);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+    }
+    .r-check p { font-size: 14px; color: rgba(255,255,255,.8); line-height: 1.55; }
+    .r-check strong { color: #fff; }
+
+    /* ── MERCADOS ── */
+    .markets-sec { background: var(--light-bg); }
+    .markets-grid { display: flex; flex-direction: column; gap: 12px; }
+    .market-card {
+      background: #fff; border-radius: 14px; padding: 20px;
+      border-left: 4px solid var(--navy);
+      box-shadow: 0 2px 10px rgba(13,36,97,.06);
+      transition: all .3s;
+    }
+    .market-card:hover { transform: translateX(4px); box-shadow: 0 6px 24px rgba(13,36,97,.12); }
+    .m-label { font-size: 10px; font-weight: 700; color: var(--blue); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+    .market-card h4 { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .market-card p  { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* ── PROCESO COMPRA ── */
+    .purchase-sec { background: #fff; }
+    .purchase-steps { display: flex; flex-direction: column; gap: 0; position: relative; }
+    .purchase-steps::before {
+      content: ''; position: absolute;
+      left: 23px; top: 40px; bottom: 40px;
+      width: 2px; background: linear-gradient(to bottom, var(--navy), var(--orange));
+    }
+    .p-step { display: flex; align-items: center; gap: 20px; padding: 20px 0; position: relative; }
+    .p-icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      position: relative; z-index: 1;
+    }
+    .p-step:nth-child(1) .p-icon { background: var(--navy); }
+    .p-step:nth-child(2) .p-icon { background: var(--blue); }
+    .p-step:nth-child(3) .p-icon { background: var(--orange); }
+    .p-text h4 { font-size: 17px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .p-text p  { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+
+    /* ── GARANTÍA ── */
+    .guarantee-sec {
+      padding: 48px 24px;
+      background: linear-gradient(135deg, #f0f5ff 0%, #fff9f5 100%);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .guarantee-card {
+      background: #fff; border-radius: 20px; padding: 36px 24px;
+      text-align: center; border: 2px solid var(--navy);
+      box-shadow: 0 10px 40px rgba(13,36,97,.1);
+    }
+    .g-icon {
+      width: 76px; height: 76px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .guarantee-card h2 { font-size: 22px; font-weight: 900; color: var(--navy); margin-bottom: 12px; line-height: 1.25; }
+    .guarantee-card p  { font-size: 14px; color: var(--muted); line-height: 1.75; }
+    .guarantee-card strong { color: var(--navy); }
+
+    /* ── PRECIO ── */
+    .pricing-sec { background: var(--navy); padding: 64px 24px; }
+    .pricing-sec .sec-title { color: #fff; }
+    .pricing-sec .sec-sub   { color: rgba(255,255,255,.6); }
+    .price-card {
+      background: linear-gradient(160deg, #1a3d9e 0%, #0a1d56 100%);
+      border-radius: 24px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.15);
+      box-shadow: 0 24px 64px rgba(0,0,0,.35);
+    }
+    .price-header {
+      background: var(--orange); padding: 12px 24px; text-align: center;
+    }
+    .price-header span { color: #fff; font-size: 11px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; }
+    .price-body { padding: 32px 24px; }
+    .price-before { font-size: 16px; color: rgba(255,255,255,.45); text-decoration: line-through; display: block; margin-bottom: 4px; }
+    .price-row  { display: flex; align-items: flex-start; margin-bottom: 6px; }
+    .price-curr { font-size: 22px; font-weight: 700; color: #fff; margin-top: 10px; }
+    .price-amt  { font-size: 66px; font-weight: 900; color: #fff; line-height: 1; }
+    .price-inst {
+      display: flex; align-items: center; gap: 8px;
+      color: var(--green); font-size: 15px; font-weight: 600; margin-bottom: 24px;
+    }
+    .price-features { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+    .pf-row { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,.82); font-size: 14px; }
+    .pf-dot { width: 20px; height: 20px; background: rgba(240,117,32,.2); border: 1.5px solid var(--orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .btn-big {
+      display: block; width: 100%; text-align: center;
+      background: var(--orange); color: #fff;
+      padding: 20px 28px; border-radius: 14px;
+      font-size: 17px; font-weight: 900; text-transform: uppercase; letter-spacing: .5px;
+      text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 0 8px 32px rgba(240,117,32,.45);
+      transition: all .3s; margin-bottom: 12px;
+    }
+    .btn-big:hover { background: var(--orange-dk); transform: translateY(-2px); box-shadow: 0 14px 42px rgba(240,117,32,.55); }
+    .btn-outline-light {
+      display: block; width: 100%; text-align: center;
+      background: transparent; color: rgba(255,255,255,.65);
+      padding: 15px; border-radius: 12px;
+      font-size: 14px; font-weight: 600;
+      text-decoration: none; border: 1.5px solid rgba(255,255,255,.2);
+      cursor: pointer; transition: all .3s; margin-bottom: 24px;
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.4); }
+    .pay-methods { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .pay-badge {
+      background: #fff; border-radius: 6px; padding: 5px 12px;
+      font-size: 12px; font-weight: 800; color: var(--navy);
+    }
+    .pay-badge.visa { color: #1434cb; }
+    .pay-badge.mc   { background: linear-gradient(90deg,#eb001b 0%,#f79e1b 100%); color: #fff; }
+    .pay-badge.mp   { background: #009ee3; color: #fff; }
+    .secure-row { display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--green); font-size: 12px; font-weight: 600; margin-top: 16px; }
+
+    /* ── FAQ ── */
+    .faq-sec { background: #fff; }
+    .faq-list { display: flex; flex-direction: column; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0; cursor: pointer; gap: 12px;
+    }
+    .faq-q h4 { font-size: 14px; font-weight: 700; color: var(--navy); line-height: 1.4; }
+    .faq-tog {
+      width: 28px; height: 28px; min-width: 28px;
+      background: var(--light-bg); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      border: none; cursor: pointer; transition: all .3s;
+    }
+    .faq-item.open .faq-tog { background: var(--navy); transform: rotate(45deg); }
+    .faq-item.open .faq-tog svg path { stroke: #fff; }
+    .faq-a { padding: 0 0 20px; font-size: 13.5px; color: var(--muted); line-height: 1.75; display: none; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      background: linear-gradient(155deg, #060e2b 0%, #0d2461 45%, #1a3d9e 100%);
+      padding: 72px 24px; text-align: center; position: relative; overflow: hidden;
+    }
+    .final-cta::before {
+      content: ''; position: absolute;
+      top: -40%; left: 50%; transform: translateX(-50%);
+      width: 420px; height: 420px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(240,117,32,.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .final-cta h2 { font-size: 30px; font-weight: 900; color: #fff; margin-bottom: 12px; line-height: 1.15; position: relative; }
+    .final-cta h2 .accent { color: var(--orange); }
+    .final-cta > p { font-size: 15px; color: rgba(255,255,255,.7); margin-bottom: 28px; position: relative; }
+    .proof-mini { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 28px; position: relative; }
+    .avatars { display: flex; }
+    .av {
+      width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff;
+      margin-left: -10px; display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; color: #fff;
+    }
+    .av:first-child { margin-left: 0; }
+    .av:nth-child(1) { background: linear-gradient(135deg, #1a3d9e, #0d2461); }
+    .av:nth-child(2) { background: linear-gradient(135deg, #f07520, #d4621a); }
+    .av:nth-child(3) { background: linear-gradient(135deg, #22c55e, #16a34a); }
+    .av:nth-child(4) { background: linear-gradient(135deg, #0d2461, #1a3d9e); }
+    .proof-mini p   { font-size: 13px; color: rgba(255,255,255,.75); }
+    .btn-main-lg {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      background: var(--orange); color: #fff;
+      padding: 22px 40px; border-radius: 14px;
+      font-size: 17px; font-weight: 900; letter-spacing: .5px; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer; width: 100%;
+      box-shadow: 0 8px 32px rgba(240,117,32,.45); transition: all .3s;
+      position: relative; margin-bottom: 14px;
+    }
+    .btn-main-lg:hover { background: var(--orange-dk); transform: translateY(-2px); box-shadow: 0 14px 42px rgba(240,117,32,.55); }
+    .final-trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; position: relative; }
+    .final-trust span { color: rgba(255,255,255,.55); font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 6px; }
+
+    /* ── SOCIAL ── */
+    .social-sec { background: #fff; padding: 48px 24px; text-align: center; border-top: 1px solid var(--border); }
+    .social-sec .sec-title { font-size: 22px; }
+    .social-btns { display: flex; gap: 12px; justify-content: center; margin-top: 24px; }
+    .s-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 20px; border-radius: 12px; font-size: 14px; font-weight: 700; text-decoration: none; flex: 1; transition: all .3s; }
+    .s-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.15); }
+    .s-btn-fb { background: #1877f2; color: #fff; }
+    .s-btn-ig { background: linear-gradient(135deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); color: #fff; }
+
+    /* ── FOOTER ── */
+    .footer { background: var(--navy); padding: 40px 24px 24px; }
+    .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .footer h3  { font-size: 16px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .footer > div > p { font-size: 13px; color: rgba(255,255,255,.55); line-height: 1.65; margin-bottom: 28px; }
+    .footer-section-lbl { font-size: 10px; font-weight: 700; color: rgba(255,255,255,.35); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 10px; }
+    .footer-info  { font-size: 13px; color: rgba(255,255,255,.55); margin-bottom: 24px; }
+    .footer-links { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
+    .footer-links a { font-size: 13px; color: rgba(255,255,255,.55); text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: #fff; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 20px; font-size: 11px; color: rgba(255,255,255,.28); text-align: center; }
+
+    /* ── STICKY CTA ── */
+    .sticky-cta {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 300;
+      background: var(--navy); padding: 12px 20px;
+      border-top: 2px solid var(--orange);
+      display: flex; gap: 12px; align-items: center; justify-content: space-between;
+      transform: translateY(100%);
+      transition: transform .4s cubic-bezier(.4,0,.2,1);
+    }
+    .sticky-cta.show { transform: translateY(0); }
+    .sticky-text strong { display: block; font-size: 14px; font-weight: 900; color: #fff; }
+    .sticky-text span   { font-size: 12px; color: rgba(255,255,255,.55); }
+    .sticky-btn {
+      background: var(--orange); color: #fff;
+      padding: 12px 18px; border-radius: 10px;
+      font-size: 13px; font-weight: 800; letter-spacing: .3px;
+      text-decoration: none; border: none; cursor: pointer; white-space: nowrap;
+      transition: background .2s;
+    }
+    .sticky-btn:hover { background: var(--orange-dk); }
+
+    /* ── FADE-UP ── */
+    .fu { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+    .fu.on { opacity: 1; transform: translateY(0); }
+    .fu:nth-child(2) { transition-delay: .1s; }
+    .fu:nth-child(3) { transition-delay: .2s; }
+    .fu:nth-child(4) { transition-delay: .3s; }
+    .fu:nth-child(5) { transition-delay: .4s; }
+    .fu:nth-child(6) { transition-delay: .5s; }
+
+    /* ── RESPONSIVE ── */
+    @media (min-width: 640px) {
+      .hero h1  { font-size: 48px; }
+      .sec-title { font-size: 34px; }
+      .stats-grid { grid-template-columns: repeat(4,1fr); }
+      .steps-grid { grid-template-columns: repeat(4,1fr); }
+      .results-nums { grid-template-columns: repeat(3,1fr); }
+      .price-amt  { font-size: 80px; }
+      .btn-main-lg { width: auto; padding: 22px 56px; }
+    }
+
+    @media (min-width: 900px) {
+      section { padding: 80px 48px; }
+      .header { padding: 12px 48px; }
+      .hero   { padding: 100px 48px 120px; }
+      .hero h1 { font-size: 58px; }
+      .hero-ctas { flex-direction: row; }
+      .btn-main, .btn-ghost { width: auto; }
+      .features-grid { display: grid; grid-template-columns: 1fr 1fr; }
+      .markets-grid  { display: grid; grid-template-columns: 1fr 1fr; }
+      .content-list  { display: grid; grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     HEADER
+════════════════════════════════════════ -->
+<header class="header">
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M13 2L4.5 13.5H11L10 22L20.5 10.5H14L13 2Z" fill="white" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="logo-title">SOLUCIONES ELÉCTRICAS</div>
+      <div class="logo-sub">SISTEMA PROFESIONAL PARA ELECTRICISTAS</div>
+    </div>
+  </a>
+  <a href="#precio" class="header-btn">⚡ INGRESAR</a>
+</header>
+
+<!-- ════════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section class="hero" id="inicio">
+  <div class="hero-glow"></div>
+
+  <div class="hero-badge">
+    <div class="badge-dot"></div>
+    Las herramientas que te faltan para escalar tu oficio
+  </div>
+
+  <h1>
+    De electricista<br>estancado a<br>
+    <span class="accent">empresario con<br>estructura</span>
+  </h1>
+
+  <p class="hero-sub">
+    Clientes nuevos todos los días. Trabajos de mayor valor.<br>
+    Estructura nivel empresa. Todo en un sistema que<br>funciona en piloto automático.
+  </p>
+
+  <div class="hero-ctas">
+    <a href="#precio" class="btn-main">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13.5H11L10 22L20.5 10.5H14L13 2Z" fill="white" stroke="white" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      Quiero ingresar al sistema
+    </a>
+    <a href="#contenido" class="btn-ghost">
+      Ver detalles del programa &nbsp;→
+    </a>
+  </div>
+
+  <div class="hero-trust">
+    <div class="trust-row">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="rgba(255,255,255,.65)" stroke-width="2" stroke-linejoin="round"/></svg>
+      COMPRA PROTEGIDA
+    </div>
+    <div class="trust-row">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke="rgba(255,255,255,.65)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      ACCESO INMEDIATO POR MAIL
+    </div>
+    <div class="trust-row">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="rgba(255,255,255,.65)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      SISTEMA COMPROBADO — +1000 PROFESIONALES
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     PROOF BAR
+════════════════════════════════════════ -->
+<div class="proof-bar">
+  <div class="stars">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="#f07520"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="#f07520"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="#f07520"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="#f07520"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="#f07520"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+  </div>
+  <p><strong>+1.000 profesionales</strong> ya escalan con el sistema</p>
+</div>
+
+<!-- ════════════════════════════════════════
+     STATS
+════════════════════════════════════════ -->
+<div class="stats-sec">
+  <div class="stats-grid">
+    <div class="stat-card fu">
+      <span class="stat-num" data-target="1000" data-prefix="+">0</span>
+      <span class="stat-lbl">Profesionales registrados</span>
+    </div>
+    <div class="stat-card fu">
+      <span class="stat-num">$35.000</span>
+      <span class="stat-lbl">Pago único</span>
+    </div>
+    <div class="stat-card fu">
+      <span class="stat-num" data-target="3">0</span>
+      <span class="stat-lbl">Bonos incluidos</span>
+    </div>
+    <div class="stat-card fu">
+      <span class="stat-num">100%</span>
+      <span class="stat-lbl">Digital · Inmediato</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PROBLEMA / DOLOR
+════════════════════════════════════════ -->
+<section class="problem-sec">
+  <div class="sec-badge">⚡ El problema real</div>
+  <h2 class="sec-title">¿Te identificás<br>con esto?</h2>
+  <div class="divider"></div>
+
+  <div class="problem-list">
+    <div class="problem-item fu">
+      <div class="prob-icon">📵</div>
+      <div>
+        <h4>Dependés del boca a boca</h4>
+        <p>Si no te recomiendan, no trabajás. Sin sistema propio, el trabajo es impredecible.</p>
+      </div>
+    </div>
+    <div class="problem-item fu">
+      <div class="prob-icon">📋</div>
+      <div>
+        <h4>Perdés trabajos por no tener matrícula</h4>
+        <p>Consorcios, pymes y obras grandes se caen porque no podés firmar la documentación.</p>
+      </div>
+    </div>
+    <div class="problem-item fu">
+      <div class="prob-icon">⏱️</div>
+      <div>
+        <h4>Cotizás tarde o mal</h4>
+        <p>Sin una herramienta profesional, perdés tiempo y llegás al cliente con menos credibilidad.</p>
+      </div>
+    </div>
+    <div class="problem-item fu">
+      <div class="prob-icon">📉</div>
+      <div>
+        <h4>Siempre la misma mano de obra chica</h4>
+        <p>Trabajás mucho pero ganás poco. No tenés forma de acceder a proyectos de mayor valor.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="problem-bridge fu">
+    <p>Ese ciclo se rompe con el sistema correcto.<br>
+    <strong>Todo lo que necesitás está en un solo lugar — y empieza hoy.</strong></p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     PACK COMPLETO
+════════════════════════════════════════ -->
+<section class="pack-sec" id="beneficios">
+  <div class="sec-badge">⚡ Pack completo</div>
+  <h2 class="sec-title">Todo lo que necesitás para <span class="accent">escalar tu oficio</span></h2>
+  <div class="divider"></div>
+
+  <div class="features-grid">
+    <div class="feature-card fu">
+      <div class="f-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h3>Clientes potenciales todos los días</h3>
+        <p>Dejá de esperar que te llamen. Con el sistema correcto, las consultas llegan solas — todos los días, de forma automática.</p>
+      </div>
+    </div>
+
+    <div class="feature-card fu">
+      <div class="f-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h3>Firmá trabajos que hoy no podés</h3>
+        <p>La falta de matrícula no es más una limitación. Accedé a consorcios, pymes y obras grandes con nuestra firma habilitante incluida.</p>
+      </div>
+    </div>
+
+    <div class="feature-card hi fu">
+      <div class="f-icon orange">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h3 class="orange">Tu cotización lista en menos de 5 minutos</h3>
+        <p>Con nuestro software de cotización para electricistas, en 4 pasos simples tenés un documento empresarial listo para enviarle al cliente. Sin Word, sin plantillas, sin perder tiempo.</p>
+      </div>
+    </div>
+
+    <div class="feature-card fu">
+      <div class="f-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h3>20 años de experiencia real condensados</h3>
+        <p>Todo lo que nos llevó a tener 2 oficinas técnicas, trabajar con grandes consorcios y desarrollar un sistema propio — ahora disponible para vos.</p>
+      </div>
+    </div>
+
+    <div class="feature-card fu">
+      <div class="f-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" ry="2" stroke="white" stroke-width="2"/><path d="M8 21h8M12 17v4" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <h3>De electricista a empresa — con estructura real</h3>
+        <p>Dejá de depender del boca a boca. Construí un negocio con sistema, con clientes constantes y con capacidad de escalar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     PROCESO COTIZACIÓN
+════════════════════════════════════════ -->
+<section class="quote-sec">
+  <div class="sec-badge">⚡ Así de simple</div>
+  <h2 class="sec-title">Tu cotización lista<br><span class="accent">en menos de 5 minutos</span></h2>
+  <p class="sec-sub">Con diseño empresarial. Lista para enviar. Sin perder tiempo.</p>
+
+  <div class="steps-grid">
+    <div class="step-card fu">
+      <div class="step-num">1</div>
+      <h4>Datos del cliente</h4>
+      <p>Nombre, dirección y contacto</p>
+    </div>
+    <div class="step-card fu">
+      <div class="step-num">2</div>
+      <h4>Tipo de trabajo</h4>
+      <p>Seleccionás el servicio a cotizar</p>
+    </div>
+    <div class="step-card fu">
+      <div class="step-num">3</div>
+      <h4>Precio</h4>
+      <p>Definís el monto final</p>
+    </div>
+    <div class="step-card fu">
+      <div class="step-num">4</div>
+      <h4>¡Enviás!</h4>
+      <p>Documento profesional listo</p>
+    </div>
+  </div>
+
+  <div class="quote-highlight fu">
+    <span>5 min</span>
+    <p>De idea a cotización empresarial enviada al cliente</p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     TRABAJOS DE MAYOR VALOR
+════════════════════════════════════════ -->
+<section class="jobs-sec">
+  <div class="sec-badge">⚡ Nuevos ingresos</div>
+  <h2 class="sec-title">Empezá a captar trabajos<br><span class="accent">de mayor valor</span></h2>
+  <div class="divider"></div>
+
+  <div class="jobs-intro fu">
+    <h3>Dejás la mano de obra chica y empezás a trabajar con documentación técnica.</h3>
+    <p>Menos esfuerzo físico. Más valor técnico. Trabajos que multiplican tu ingreso real.</p>
+    <div class="jobs-tags">
+      <span class="job-tag">Certificaciones eléctricas</span>
+      <span class="job-tag">Habilitaciones comerciales</span>
+      <span class="job-tag">Cambios de potencia</span>
+      <span class="job-tag">Proyectos domiciliarios</span>
+      <span class="job-tag">Presentaciones técnicas</span>
+    </div>
+  </div>
+
+  <p class="jobs-label">Mercados a los que vas a poder acceder:</p>
+
+  <div class="jobs-list">
+    <div class="job-row fu">
+      <div class="job-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <h4>Consorcios y edificios de CABA</h4>
+        <p>Nosotros ya trabajamos ahí. Vos también podés acceder a ese tipo de contratos.</p>
+      </div>
+    </div>
+    <div class="job-row fu">
+      <div class="job-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <h4>Barrios cerrados y countries</h4>
+        <p>Obras grandes, clientes que pagan bien. Exactamente el mercado al que vas a poder apuntar.</p>
+      </div>
+    </div>
+    <div class="job-row fu">
+      <div class="job-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <h4>Empresas y pymes</h4>
+        <p>Habilitaciones, informes técnicos, relevamientos. Trabajos de mayor valor que el promedio.</p>
+      </div>
+    </div>
+    <div class="job-row fu">
+      <div class="job-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <h4>Cientos de certificaciones realizadas</h4>
+        <p>SRT 900/15, puesta a tierra, ENRE. Todo lo que más pagan — y te enseñamos a conseguirlos.</p>
+      </div>
+    </div>
+    <div class="job-row fu">
+      <div class="job-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <h4>Un sistema que genera trabajo solo</h4>
+        <p>No improvisación. Metodología probada para avanzar más rápido que el resto y escalar de verdad.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note fu">
+    ✓ Acceso a todos estos mercados está incluido en el sistema
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     CONTENIDO DEL SISTEMA
+════════════════════════════════════════ -->
+<section class="content-sec" id="contenido">
+  <div class="sec-badge">◎ Contenido del sistema</div>
+  <h2 class="sec-title">¿Qué incluye <span class="accent">la guía?</span></h2>
+  <div class="divider"></div>
+
+  <div class="content-list">
+    <div class="content-card fu">
+      <div class="content-bar"></div>
+      <div class="content-body">
+        <span class="tag tag-pdf">📄 PDF · Acceso inmediato</span>
+        <h3>Guía PDF — Sistema Paso a Paso</h3>
+        <p>Escalar tu oficio con criterio empresarial. Directo, ordenado, aplicable desde el día uno. Sin teoría innecesaria.</p>
+      </div>
+    </div>
+
+    <div class="content-card fu">
+      <div class="content-bar orange"></div>
+      <div class="content-body">
+        <span class="tag tag-bonus">🎁 Bono exclusivo</span>
+        <h3>Módulos de Video — Meta Ads Para Conseguir Clientes</h3>
+        <p>Módulos grabados paso a paso para crear anuncios en Facebook e Instagram que traigan consultas todos los días. Sin experiencia previa.</p>
+      </div>
+    </div>
+
+    <div class="content-card fu">
+      <div class="content-bar orange"></div>
+      <div class="content-body">
+        <span class="tag tag-bonus">🎁 Bono exclusivo</span>
+        <h3>Software de Cotización Profesional para Electricistas</h3>
+        <p>En 4 pasos simples cargás los datos del cliente, elegís el trabajo y en menos de 5 minutos tenés una cotización empresarial lista para enviar. Diseño profesional, sin complicaciones.</p>
+      </div>
+    </div>
+
+    <div class="content-card fu">
+      <div class="content-bar orange"></div>
+      <div class="content-body">
+        <span class="tag tag-bonus">🎁 Bono exclusivo</span>
+        <h3>Firma Habilitante — Trabajos Más Grandes</h3>
+        <p>Trabajo en conjunto con matriculado. Certificaciones, habilitaciones e informes técnicos. Consorcios, pymes y obras.</p>
+        <p class="content-note">*Sin otorgamiento de matrícula propia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     RESULTADOS / EXPERIENCIA
+════════════════════════════════════════ -->
+<section class="results-sec">
+  <div class="sec-badge">↗ Nuestros resultados</div>
+  <h2 class="sec-title">Más de 20 años de <span class="accent">experiencia real</span></h2>
+  <div class="divider"></div>
+
+  <div class="results-nums">
+    <div class="r-card fu">
+      <span class="r-num" data-target="20" data-prefix="+">0</span>
+      <span class="r-lbl">Años de experiencia</span>
+    </div>
+    <div class="r-card fu">
+      <span class="r-num" data-target="2">0</span>
+      <span class="r-lbl">Oficinas técnicas</span>
+    </div>
+    <div class="r-card fu">
+      <span class="r-num" data-target="1000" data-prefix="+">0</span>
+      <span class="r-lbl">Profesionales formados</span>
+    </div>
+  </div>
+
+  <div class="r-checks">
+    <div class="r-check fu">
+      <div class="r-check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#f07520" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <p><strong>Clientes potenciales todos los días</strong> — sin esperar el boca a boca</p>
+    </div>
+    <div class="r-check fu">
+      <div class="r-check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#f07520" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <p><strong>Firma habilitante incluida</strong> — accedé a trabajos que hoy no podés firmar</p>
+    </div>
+    <div class="r-check fu">
+      <div class="r-check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#f07520" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <p><strong>Cotizá como empresa</strong> — cerrá trabajos antes que la competencia</p>
+    </div>
+    <div class="r-check fu">
+      <div class="r-check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#f07520" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <p><strong>20 años de experiencia real</strong> — estructurada en un sistema listo para usar</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     PROCESO DE COMPRA
+════════════════════════════════════════ -->
+<section class="purchase-sec">
+  <div class="sec-badge">⚡ Así de simple</div>
+  <h2 class="sec-title">Empezás a operar<br><span class="accent">en minutos</span></h2>
+  <div class="divider"></div>
+
+  <div class="purchase-steps">
+    <div class="p-step fu">
+      <div class="p-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="white" stroke-width="2"/><path d="M7 11V7a5 5 0 0110 0v4" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="p-text">
+        <h4>1. Comprás</h4>
+        <p>Pago único de $35.000 o 2 cuotas sin interés. Proceso 100% seguro.</p>
+      </div>
+    </div>
+    <div class="p-step fu">
+      <div class="p-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="p-text">
+        <h4>2. Te llega a tu correo</h4>
+        <p>Inmediatamente recibís todos los accesos y materiales en tu mail.</p>
+      </div>
+    </div>
+    <div class="p-step fu">
+      <div class="p-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13.5H11L10 22L20.5 10.5H14L13 2Z" fill="white" stroke="white" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="p-text">
+        <h4>3. Empezás</h4>
+        <p>Aplicás el sistema desde el día uno y empezás a ver resultados reales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     GARANTÍA
+════════════════════════════════════════ -->
+<section class="guarantee-sec">
+  <div class="guarantee-card fu">
+    <div class="g-icon">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2>Compra 100% protegida</h2>
+    <p>
+      Tu inversión está respaldada. Si por cualquier razón el sistema no es lo que esperabas,
+      <strong>tenés garantía de devolución</strong>. Queremos que entres con confianza total,
+      no con dudas. Más de <strong>1.000 profesionales</strong> ya lo aplicaron —
+      sabemos que funciona.
+    </p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     PRECIO
+════════════════════════════════════════ -->
+<section class="pricing-sec" id="precio">
+  <div class="sec-badge orange">★ Recomendado</div>
+  <h2 class="sec-title">La diferencia entre seguir estancado<br>o <span class="accent">escalar de verdad</span></h2>
+  <p class="sec-sub">Un solo pago. Acceso inmediato. Sistema completo.</p>
+
+  <div class="price-card fu">
+    <div class="price-header">
+      <span>★ El sistema que todo electricista profesional necesita</span>
+    </div>
+    <div class="price-body">
+      <span class="price-before">Antes: $50.000</span>
+      <div class="price-row">
+        <span class="price-curr">$</span>
+        <span class="price-amt">35.000</span>
+      </div>
+      <div class="price-inst">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        2 cuotas sin interés de $17.500
+      </div>
+
+      <div class="price-features">
+        <div class="pf-row">
+          <div class="pf-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#f07520" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          Guía PDF — Sistema paso a paso
+        </div>
+        <div class="pf-row">
+          <div class="pf-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#f07520" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          Módulos de video — Meta Ads para conseguir clientes
+        </div>
+        <div class="pf-row">
+          <div class="pf-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#f07520" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          Software de cotización profesional
+        </div>
+        <div class="pf-row">
+          <div class="pf-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#f07520" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          Firma habilitante — trabajos más grandes
+        </div>
+        <div class="pf-row">
+          <div class="pf-dot"><svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#f07520" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          Acceso inmediato por mail
+        </div>
+      </div>
+
+      <a href="#" class="btn-big">⚡ Acceder ahora</a>
+      <a href="#contenido" class="btn-outline-light">Ver detalles del programa →</a>
+
+      <div class="pay-methods">
+        <span class="pay-badge visa">VISA</span>
+        <span class="pay-badge mc">Mastercard</span>
+        <span class="pay-badge mp">Mercado Pago</span>
+      </div>
+      <div class="secure-row">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#22c55e" stroke-width="2" stroke-linejoin="round"/></svg>
+        Pago 100% protegido y seguro
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     FAQ
+════════════════════════════════════════ -->
+<section class="faq-sec">
+  <div class="sec-badge">◎ Preguntas frecuentes</div>
+  <h2 class="sec-title">Resolvemos tus <span class="accent">dudas</span></h2>
+  <div class="divider"></div>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h4>¿Para qué tipo de electricista es este sistema?</h4>
+        <button class="faq-tog">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#0d2461" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="faq-a">Para electricistas que ya trabajan en el oficio y quieren dejar de depender del boca a boca, conseguir trabajos de mayor valor y construir una estructura real de negocio. No importa si llevás 2 años o 20 — el sistema es aplicable desde el día uno.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h4>¿Necesito experiencia previa en marketing digital?</h4>
+        <button class="faq-tog">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#0d2461" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="faq-a">No. Los módulos de Meta Ads están grabados paso a paso, pensados para alguien que nunca publicó un anuncio. Seguís las instrucciones y en pocas horas ya tenés tu primer aviso activo buscando clientes.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h4>¿Qué es exactamente la firma habilitante?</h4>
+        <button class="faq-tog">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#0d2461" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="faq-a">Es un servicio de trabajo en conjunto con un profesional matriculado de nuestro equipo. Podés presentar certificaciones, habilitaciones e informes técnicos que requieran firma de matrícula — sin necesitar la tuya propia. Aclaramos: no se otorga matrícula propia.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h4>¿Cuándo recibo el acceso después de comprar?</h4>
+        <button class="faq-tog">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#0d2461" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="faq-a">Inmediatamente. En cuanto se confirma el pago, recibís todos los materiales, accesos y herramientas directamente en tu correo electrónico. No hay esperas.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h4>¿Funciona si no estoy en Buenos Aires?</h4>
+        <button class="faq-tog">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#0d2461" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="faq-a">El sistema de Meta Ads, el software de cotización y la guía funcionan en cualquier ciudad del país. La firma habilitante está disponible principalmente para el área metropolitana de Buenos Aires. Si tenés dudas de tu zona, escribinos antes de comprar.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <h4>¿Hay garantía de devolución?</h4>
+        <button class="faq-tog">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#0d2461" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="faq-a">Sí. Tu compra está protegida. Si el sistema no cumple con lo que prometemos, tenés garantía de devolución. Queremos que ingreses con confianza total — no con dudas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     FINAL CTA
+════════════════════════════════════════ -->
+<section class="final-cta">
+  <h2>¿Seguís esperando<br>o <span class="accent">empezás hoy?</span></h2>
+  <p>+1.000 electricistas ya tomaron la decisión. El sistema está listo para vos.</p>
+
+  <div class="proof-mini">
+    <div class="avatars">
+      <div class="av">MR</div>
+      <div class="av">JL</div>
+      <div class="av">AG</div>
+      <div class="av">+</div>
+    </div>
+    <p>+1.000 profesionales activos en el sistema</p>
+  </div>
+
+  <a href="#precio" class="btn-main-lg">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13.5H11L10 22L20.5 10.5H14L13 2Z" fill="white" stroke="white" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    Quiero ingresar al sistema
+  </a>
+
+  <div class="final-trust">
+    <span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-linejoin="round"/></svg>
+      Compra protegida
+    </span>
+    <span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Acceso inmediato
+    </span>
+    <span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Sistema comprobado
+    </span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     REDES SOCIALES
+════════════════════════════════════════ -->
+<section class="social-sec">
+  <div class="sec-badge">💬 Seguinos en redes</div>
+  <h2 class="sec-title">Soluciones Eléctricas<br>en <span class="accent">redes sociales</span></h2>
+  <div class="social-btns">
+    <a href="#" class="s-btn s-btn-fb">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      Facebook
+    </a>
+    <a href="#" class="s-btn s-btn-ig">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      Instagram
+    </a>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-logo">
+    <div class="logo-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13.5H11L10 22L20.5 10.5H14L13 2Z" fill="white" stroke="white" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    </div>
+    <div>
+      <div style="font-size:13px;font-weight:800;color:#fff;">SOLUCIONES ELÉCTRICAS</div>
+      <div style="font-size:10px;color:rgba(255,255,255,.45);letter-spacing:1px;">SISTEMA PROFESIONAL</div>
+    </div>
+  </div>
+  <div>
+    <p>Sistema profesional para electricistas que quieren escalar su oficio a nivel empresa.</p>
+
+    <div class="footer-section-lbl">Contacto</div>
+    <div class="footer-info">Av. Corrientes 753, CABA</div>
+
+    <div class="footer-section-lbl">Redes</div>
+    <div class="footer-links">
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Soluciones Eléctricas. Todos los derechos reservados. · electricidad.icu
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════
+     STICKY CTA
+════════════════════════════════════════ -->
+<div class="sticky-cta" id="stickyCta">
+  <div class="sticky-text">
+    <strong>Sistema completo</strong>
+    <span>$35.000 · Acceso inmediato</span>
+  </div>
+  <a href="#precio" class="sticky-btn">⚡ Ingresar ahora</a>
+</div>
+
+<!-- ════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════ -->
+<script>
+  // Sticky CTA — aparece al salir del hero
+  (function () {
+    var hero  = document.querySelector('.hero');
+    var sticky = document.getElementById('stickyCta');
+    var io = new IntersectionObserver(function (entries) {
+      sticky.classList.toggle('show', !entries[0].isIntersecting);
+    }, { threshold: 0 });
+    io.observe(hero);
+  })();
+
+  // Fade-up on scroll
+  (function () {
+    var els = document.querySelectorAll('.fu');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
+  // Animated counters
+  (function () {
+    var counters = document.querySelectorAll('[data-target]');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el     = e.target;
+        var target = parseInt(el.dataset.target, 10);
+        var prefix = el.dataset.prefix || '';
+        var start  = 0;
+        var dur    = 1400;
+        var step   = 16;
+        var inc    = target / (dur / step);
+        var timer  = setInterval(function () {
+          start += inc;
+          if (start >= target) { start = target; clearInterval(timer); }
+          el.textContent = prefix + Math.floor(start).toLocaleString('es-AR');
+        }, step);
+        io.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function (c) { io.observe(c); });
+  })();
+
+  // FAQ accordion
+  function toggleFaq(btn) {
+    var item = btn.closest('.faq-item');
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(function (i) { i.classList.remove('open'); });
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>

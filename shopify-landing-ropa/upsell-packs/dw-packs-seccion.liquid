@@ -1,0 +1,254 @@
+{%- comment -%}
+  DEWCLOTHES — Packs x1 / x2 / x3 con descuento (mini upsell estilo marketplace)
+  ---------------------------------------------------------------------------
+  - Elegís el producto en la configuración del bloque: SOLO se muestra en ese producto.
+  - El precio con descuento que se ve acá es informativo. El descuento real lo aplica
+    Shopify en el checkout: creá un descuento por cantidad (ver instructivo) o cargá
+    un código para el pack de 2 y otro para el de 3.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign uid = section.id
+  assign current = product
+  assign p = s.product | default: current
+
+  assign show = true
+  if p == blank
+    assign show = false
+  elsif s.product != blank and current != blank and current.id != s.product.id
+    assign show = false
+  endif
+-%}
+
+{%- if show -%}
+{%- liquid
+  assign v = p.selected_or_first_available_variant
+  assign unit = v.price
+  assign ref = v.compare_at_price
+  if ref == blank or ref <= unit
+    assign ref = unit
+  endif
+  if s.image != blank
+    assign img = s.image
+  else
+    assign img = p.featured_image
+  endif
+  assign d2 = 100 | minus: s.discount_2
+  assign d3 = 100 | minus: s.discount_3
+
+  assign t1 = unit
+  assign t2 = unit | times: 2 | times: d2 | divided_by: 100
+  assign t3 = unit | times: 3 | times: d3 | divided_by: 100
+  assign r1 = ref
+  assign r2 = ref | times: 2
+  assign r3 = ref | times: 3
+  assign u2 = t2 | divided_by: 2
+  assign u3 = t3 | divided_by: 3
+  assign off1 = r1 | minus: t1 | times: 100 | divided_by: r1
+  assign off2 = r2 | minus: t2 | times: 100 | divided_by: r2
+  assign off3 = r3 | minus: t3 | times: 100 | divided_by: r3
+  assign sv2 = r2 | minus: t2
+  assign sv3 = r3 | minus: t3
+  assign multi = false
+  if p.has_only_default_variant == false and s.show_sizes
+    assign multi = true
+  endif
+-%}
+
+<div class="page-width">
+<style>
+  #dwp-{{ uid }}{--a:{{ s.accent }};--b:{{ s.badge_color }};--g:#00a650;--t:rgba(0,0,0,.9);--m:rgba(0,0,0,.55);--l:#e6e6e6;
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--t);background:#fff;border:1px solid var(--l);border-radius:10px;padding:16px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  #dwp-{{ uid }} *{box-sizing:border-box}
+  #dwp-{{ uid }} .dwp-h{font-size:17px;font-weight:600;margin:0}
+  #dwp-{{ uid }} .dwp-sub{font-size:13px;color:var(--m);margin:2px 0 12px}
+  #dwp-{{ uid }} .dwp-opt{position:relative;display:block;border:1.5px solid var(--l);border-radius:8px;padding:12px;margin-top:10px;cursor:pointer;transition:border-color .15s,background .15s}
+  #dwp-{{ uid }} .dwp-opt input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+  #dwp-{{ uid }} .dwp-opt.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 6%,#fff)}
+  #dwp-{{ uid }} .dwp-row{display:flex;align-items:center;gap:12px}
+  #dwp-{{ uid }} .dwp-rad{flex:0 0 20px;height:20px;border-radius:50%;border:2px solid #bdbdbd;display:flex;align-items:center;justify-content:center}
+  #dwp-{{ uid }} .dwp-opt.on .dwp-rad{border-color:var(--a)}
+  #dwp-{{ uid }} .dwp-opt.on .dwp-rad:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--a)}
+  #dwp-{{ uid }} .dwp-img{position:relative;flex:0 0 54px;height:54px;border-radius:6px;overflow:hidden;border:1px solid var(--l);background:#fafafa}
+  #dwp-{{ uid }} .dwp-img img{width:100%;height:100%;object-fit:cover;display:block}
+  #dwp-{{ uid }} .dwp-qty{position:absolute;right:3px;bottom:3px;background:#1a1a1a;color:#fff;font-size:10px;font-weight:700;border-radius:3px;padding:1px 4px}
+  #dwp-{{ uid }} .dwp-info{flex:1;min-width:0}
+  #dwp-{{ uid }} .dwp-name{font-size:15px;font-weight:600;line-height:1.2}
+  #dwp-{{ uid }} .dwp-note{font-size:12px;color:var(--m);margin-top:2px}
+  #dwp-{{ uid }} .dwp-note b{color:var(--g);font-weight:600}
+  #dwp-{{ uid }} .dwp-pr{text-align:right;white-space:nowrap}
+  #dwp-{{ uid }} .dwp-old{font-size:12px;color:var(--m);text-decoration:line-through}
+  #dwp-{{ uid }} .dwp-now{font-size:18px;font-weight:600;line-height:1.1}
+  #dwp-{{ uid }} .dwp-off{font-size:12px;color:var(--g);font-weight:600}
+  #dwp-{{ uid }} .dwp-badge{position:absolute;top:-10px;left:12px;background:var(--b);color:#fff;font-size:11px;font-weight:700;letter-spacing:.4px;border-radius:3px;padding:2px 8px;text-transform:uppercase}
+  #dwp-{{ uid }} .dwp-badge.alt{background:#1a1a1a}
+  #dwp-{{ uid }} .dwp-sizes{display:none;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed var(--l)}
+  #dwp-{{ uid }} .dwp-opt.on .dwp-sizes{display:flex}
+  #dwp-{{ uid }} .dwp-sizes label{flex:1 1 30%;font-size:11px;color:var(--m);cursor:pointer}
+  #dwp-{{ uid }} .dwp-sizes select{display:block;width:100%;margin-top:3px;padding:8px 6px;border:1px solid #cfcfcf;border-radius:6px;font-size:14px;background:#fff;color:var(--t)}
+  #dwp-{{ uid }} .dwp-ship{display:flex;align-items:center;gap:6px;color:var(--g);font-weight:600;font-size:14px;margin-top:14px}
+  #dwp-{{ uid }} .dwp-btn{display:block;width:100%;border:0;border-radius:6px;background:var(--a);color:#fff;font-size:16px;font-weight:600;padding:15px;margin-top:12px;cursor:pointer;font-family:inherit}
+  #dwp-{{ uid }} .dwp-btn[disabled]{opacity:.6;cursor:wait}
+  #dwp-{{ uid }} .dwp-total{display:flex;justify-content:space-between;font-size:14px;margin-top:12px}
+  #dwp-{{ uid }} .dwp-total b{font-size:16px}
+  #dwp-{{ uid }} .dwp-trust{font-size:12px;color:var(--m);text-align:center;margin-top:10px}
+  #dwp-{{ uid }} .dwp-err{display:none;color:#e23c3c;font-size:13px;margin-top:8px;text-align:center}
+</style>
+
+<div id="dwp-{{ uid }}" class="dwp"
+  data-code2="{{ s.code_2 | escape }}" data-code3="{{ s.code_3 | escape }}" data-after="{{ s.after_add }}">
+  {%- if s.heading != blank -%}<p class="dwp-h">{{ s.heading }}</p>{%- endif -%}
+  {%- if s.subheading != blank -%}<p class="dwp-sub">{{ s.subheading }}</p>{%- endif -%}
+
+  {%- for n in (1..3) -%}
+    {%- liquid
+      case n
+        when 1
+          assign label = s.label_1
+          assign note = s.note_1
+          assign tot = t1
+          assign old = r1
+          assign off = off1
+          assign badge = ''
+          assign per = blank
+          assign save = 0
+        when 2
+          assign label = s.label_2
+          assign note = s.note_2
+          assign tot = t2
+          assign old = r2
+          assign off = off2
+          assign badge = s.badge_2
+          assign per = u2
+          assign save = sv2
+        when 3
+          assign label = s.label_3
+          assign note = s.note_3
+          assign tot = t3
+          assign old = r3
+          assign off = off3
+          assign badge = s.badge_3
+          assign per = u3
+          assign save = sv3
+      endcase
+      assign def = s.default_tier | plus: 0
+    -%}
+    <div class="dwp-opt{% if n == def %} on{% endif %}" data-n="{{ n }}" role="radio">
+      <input type="radio" name="dwp-{{ uid }}" value="{{ n }}" {% if n == def %}checked{% endif %}>
+      {%- if badge != blank -%}<span class="dwp-badge{% if n == 3 %} alt{% endif %}">{{ badge }}</span>{%- endif -%}
+      <div class="dwp-row">
+        <span class="dwp-rad"></span>
+        <div class="dwp-img">
+          {%- if img != blank -%}{{ img | image_url: width: 160 | image_tag: alt: p.title, loading: 'lazy' }}{%- endif -%}
+          <span class="dwp-qty">x{{ n }}</span>
+        </div>
+        <div class="dwp-info">
+          <div class="dwp-name">{{ label }}</div>
+          <div class="dwp-note">
+            {%- if n > 1 -%}{{ per | money_without_trailing_zeros }} c/u · <b>Ahorrás {{ save | money_without_trailing_zeros }}</b>{%- else -%}{{ note }}{%- endif -%}
+          </div>
+        </div>
+        <div class="dwp-pr">
+          {%- if old > tot -%}<div class="dwp-old">{{ old | money_without_trailing_zeros }}</div>{%- endif -%}
+          <div class="dwp-now">{{ tot | money_without_trailing_zeros }}</div>
+          {%- if off > 0 -%}<div class="dwp-off">{{ off }}% OFF</div>{%- endif -%}
+        </div>
+      </div>
+      {%- if multi -%}
+        <div class="dwp-sizes">
+          {%- for k in (1..n) -%}
+            <label>{% if n > 1 %}Talle prenda {{ k }}{% else %}Talle{% endif %}
+              <select class="dwp-sel" aria-label="Talle {{ k }}">
+                {%- for var in p.variants -%}
+                  <option value="{{ var.id }}" {% unless var.available %}disabled{% endunless %} {% if var.id == v.id %}selected{% endif %}>{{ var.title }}{% unless var.available %} (agotado){% endunless %}</option>
+                {%- endfor -%}
+              </select>
+            </label>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endfor -%}
+
+  {%- if s.shipping_text != blank -%}<div class="dwp-ship">🚚 {{ s.shipping_text }}</div>{%- endif -%}
+  <button type="button" class="dwp-btn" data-variant="{{ v.id }}" {% unless p.available %}disabled{% endunless %}>
+    {%- if p.available -%}{{ s.button_text }}{%- else -%}Agotado{%- endif -%}
+  </button>
+  <div class="dwp-err">No pudimos agregar el producto. Probá de nuevo o elegí otro talle.</div>
+  {%- if s.trust_text != blank -%}<div class="dwp-trust">{{ s.trust_text }}</div>{%- endif -%}
+</div>
+
+<script>
+(function(){
+  var box=document.getElementById('dwp-{{ uid }}'); if(!box||box.dataset.ready) return; box.dataset.ready=1;
+  var opts=box.querySelectorAll('.dwp-opt'), btn=box.querySelector('.dwp-btn'), err=box.querySelector('.dwp-err');
+  var root=(window.Shopify&&Shopify.routes&&Shopify.routes.root)||'/';
+  function cur(){for(var i=0;i<opts.length;i++){if(opts[i].querySelector('input').checked)return opts[i];}return opts[0];}
+  for(var i=0;i<opts.length;i++){
+    opts[i].addEventListener('click',function(e){
+      if(e.target.closest('select'))return;
+      for(var j=0;j<opts.length;j++){opts[j].classList.remove('on');opts[j].querySelector('input').checked=false;}
+      this.classList.add('on');this.querySelector('input').checked=true;
+    });
+  }
+  btn.addEventListener('click',function(){
+    var o=cur(), n=+o.dataset.n, sels=o.querySelectorAll('.dwp-sel'), map={}, items=[];
+    if(sels.length){for(var k=0;k<sels.length;k++){map[sels[k].value]=(map[sels[k].value]||0)+1;}}
+    else{map[btn.dataset.variant]=n;}
+    for(var id in map){items.push({id:+id,quantity:map[id]});}
+    btn.disabled=true; err.style.display='none';
+    fetch(root+'cart/add.js',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({items:items})})
+      .then(function(r){if(!r.ok)throw r;return r.json();})
+      .then(function(){
+        var code=n===2?box.dataset.code2:(n===3?box.dataset.code3:'');
+        var dest=box.dataset.after==='cart'?'cart':'checkout';
+        window.location.href=code?root+'discount/'+encodeURIComponent(code)+'?redirect='+encodeURIComponent(root+dest):root+dest;
+      })
+      .catch(function(){btn.disabled=false;err.style.display='block';});
+  });
+})();
+</script>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Packs con descuento",
+  "settings": [
+    { "type": "header", "content": "Producto" },
+    { "type": "product", "id": "product", "label": "Producto", "info": "El bloque solo se muestra en la página de este producto." },
+    { "type": "image_picker", "id": "image", "label": "Foto de las opciones", "info": "Si no elegís, usa la foto principal del producto." },
+    { "type": "header", "content": "Textos" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Llevá más y ahorrá" },
+    { "type": "text", "id": "subheading", "label": "Subtítulo", "default": "Elegí tu pack y el talle de cada conjunto" },
+    { "type": "header", "content": "Pack x1" },
+    { "type": "text", "id": "label_1", "label": "Nombre", "default": "1 conjunto" },
+    { "type": "text", "id": "note_1", "label": "Texto debajo", "default": "Precio de oferta" },
+    { "type": "header", "content": "Pack x2" },
+    { "type": "text", "id": "label_2", "label": "Nombre", "default": "2 conjuntos" },
+    { "type": "text", "id": "note_2", "label": "Texto debajo (si no hay descuento)", "default": "Para vos y alguien más" },
+    { "type": "range", "id": "discount_2", "label": "Descuento extra", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 10 },
+    { "type": "text", "id": "badge_2", "label": "Etiqueta", "default": "Más elegido" },
+    { "type": "text", "id": "code_2", "label": "Código de descuento (opcional)", "info": "Se aplica solo en el checkout. Dejalo vacío si usás un descuento automático por cantidad." },
+    { "type": "header", "content": "Pack x3" },
+    { "type": "text", "id": "label_3", "label": "Nombre", "default": "3 conjuntos" },
+    { "type": "text", "id": "note_3", "label": "Texto debajo (si no hay descuento)", "default": "El mejor precio por conjunto" },
+    { "type": "range", "id": "discount_3", "label": "Descuento extra", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 15 },
+    { "type": "text", "id": "badge_3", "label": "Etiqueta", "default": "Mejor precio" },
+    { "type": "text", "id": "code_3", "label": "Código de descuento (opcional)" },
+    { "type": "header", "content": "Compra" },
+    { "type": "select", "id": "default_tier", "label": "Pack marcado al entrar", "options": [ { "value": "1", "label": "x1" }, { "value": "2", "label": "x2" }, { "value": "3", "label": "x3" } ], "default": "2" },
+    { "type": "checkbox", "id": "show_sizes", "label": "Elegir talle de cada conjunto", "default": true },
+    { "type": "text", "id": "button_text", "label": "Texto del botón", "default": "Comprar ahora" },
+    { "type": "select", "id": "after_add", "label": "Después de agregar, ir a", "options": [ { "value": "checkout", "label": "Pagar (checkout)" }, { "value": "cart", "label": "Carrito" } ], "default": "checkout" },
+    { "type": "text", "id": "shipping_text", "label": "Texto de envío", "default": "Envío gratis a todo el país" },
+    { "type": "text", "id": "trust_text", "label": "Texto de confianza", "default": "🛡️ Compra segura · Pago protegido" },
+    { "type": "header", "content": "Colores" },
+    { "type": "color", "id": "accent", "label": "Botón y selección", "default": "#3483fa" },
+    { "type": "color", "id": "badge_color", "label": "Etiqueta del pack x2", "default": "#ff7733" }
+  ],
+  "presets": [ { "name": "Packs con descuento" } ],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}

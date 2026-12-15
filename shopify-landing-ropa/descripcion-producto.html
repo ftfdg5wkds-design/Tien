@@ -1,6 +1,6 @@
 <!-- =====================================================================
-  DEWCLOTHES® — Conjunto oversize baggy rose
-  Landing para la DESCRIPCIÓN del producto (Shopify).
+  DEWCLOTHES® — Conjunto oversize baggy (unisex)
+  Landing para la DESCRIPCIÓN del producto (Shopify). Estética tipo marketplace.
   Cómo pegarla: Producto → Descripción → botón "Mostrar HTML" (</>) → pegar todo.
   - Recuadros punteados "📷": lugares para fotos. Reemplazá el <div class="dw-ph">…</div>
     por la línea <img …> del comentario de al lado.
@@ -8,115 +8,103 @@
   - Precios escritos a mano ($57.000 / $95.000): si cambia el precio, cambialos acá.
   ===================================================================== -->
 <style>
-.dw{--ink:#0d0d0d;--rose:#f27bb0;--rose-dk:#c43d7d;--rose-lt:#fde4ef;--sage:#eef1ea;--grey:#6b6b6b;--star:#f5b301;
-  color:var(--ink);line-height:1.5;overflow:hidden;font-size:16px}
+.dw{--ink:#1a1a1a;--txt:rgba(0,0,0,.9);--grey:rgba(0,0,0,.55);--line:#e6e6e6;--bg:#f5f5f5;--blue:#3483fa;--blue-lt:#e3edfb;--green:#00a650;--orange:#ff7733;--red:#e23c3c;--star:#3483fa;
+  color:var(--txt);line-height:1.45;overflow:hidden;font-size:16px;font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 .dw *{box-sizing:border-box}
 .dw p{margin:0}
 .dw img{display:block;width:100%;height:auto}
-.dw-sec{padding:38px 16px;text-align:center}
-.dw-tag{display:inline-block;background:var(--ink);color:#fff;font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;padding:6px 12px;border-radius:4px;margin-bottom:12px}
-.dw-tag.rose{background:var(--rose);color:var(--ink)}
-.dw-h2{font-size:34px;line-height:.98;font-weight:900;letter-spacing:-1px;margin:0 0 10px;text-transform:uppercase;color:var(--ink)}
-.dw-h2 em{font-style:normal;color:var(--rose-dk)}
-.dw-sub{color:var(--grey);font-weight:600;font-size:16px;margin:0 0 20px}
-.dw-sub b{color:var(--ink)}
-.dw-ph{background:repeating-linear-gradient(45deg,#f6f7f3,#f6f7f3 12px,#eceee8 12px,#eceee8 24px);border:2px dashed #c9ccc2;border-radius:10px;color:#8a8d84;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;min-height:220px}
-.dw-frame{border-radius:10px;overflow:hidden;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--rose)}
+.dw-box{background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.12);padding:20px 16px;margin:0 0 14px}
+.dw-wrap{background:var(--bg);padding:14px 10px 4px;border-radius:8px}
+.dw-h2{font-size:22px;line-height:1.2;font-weight:600;margin:0 0 6px;color:var(--txt)}
+.dw-h2c{text-align:center}
+.dw-sub{color:var(--grey);font-size:15px;margin:0 0 16px}
+.dw-ph{background:repeating-linear-gradient(45deg,#fafafa,#fafafa 12px,#f0f0f0 12px,#f0f0f0 24px);border:2px dashed #cfcfcf;border-radius:6px;color:#8c8c8c;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;min-height:220px}
+.dw-badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 7px;border-radius:3px;letter-spacing:.3px}
+.dw-b-orange{background:var(--orange);color:#fff}
+.dw-b-blue{background:var(--blue-lt);color:var(--blue)}
+.dw-b-dark{background:var(--ink);color:#fff}
+.dw-green{color:var(--green);font-weight:600}
 
 /* Urgencia */
-.dw-urg{background:var(--ink);border-radius:10px;padding:22px 16px;text-align:center;margin:6px 0 12px}
-.dw-urg-t{color:#fff;font-weight:900;font-size:20px;line-height:1.2;text-transform:uppercase}
-.dw-urg-t span{color:var(--rose)}
-.dw-timer{display:none;justify-content:center;gap:12px;margin-top:16px}
-.dw-cell{background:#fff;border-radius:8px;width:68px;padding:10px 0 7px}
-.dw-cell b{display:block;color:var(--ink);font-size:28px;line-height:1;font-weight:900}
-.dw-cell small{color:var(--rose-dk);font-size:10px;font-weight:800;letter-spacing:1.5px}
-.dw-sep{color:var(--rose);font-weight:900;font-size:26px;align-self:center}
-.dw-stock{display:inline-flex;align-items:center;gap:12px;background:var(--rose);color:var(--ink);border-radius:999px;padding:12px 22px 12px 14px;font-size:16px;font-weight:800}
-.dw-dot{width:18px;height:18px;border-radius:50%;background:var(--ink);opacity:.25;animation:dw-blink 1.3s ease-in-out infinite}
-@keyframes dw-blink{50%{opacity:.9}}
+.dw-urg{background:var(--ink);border-radius:8px;padding:20px 16px;text-align:center;margin:4px 0 12px}
+.dw-urg-t{color:#fff;font-weight:800;font-size:19px;line-height:1.25;text-transform:uppercase}
+.dw-urg-t span{color:#5fe39a}
+.dw-timer{display:none;justify-content:center;gap:10px;margin-top:14px}
+.dw-cell{background:#fff;border-radius:6px;width:66px;padding:9px 0 6px}
+.dw-cell b{display:block;color:var(--ink);font-size:27px;line-height:1;font-weight:800}
+.dw-cell small{color:var(--grey);font-size:10px;font-weight:700;letter-spacing:1.2px}
+.dw-sep{color:#fff;font-weight:800;font-size:24px;align-self:center}
+.dw-stock{display:inline-flex;align-items:center;gap:11px;background:var(--red);color:#fff;border-radius:999px;padding:11px 22px 11px 14px;font-size:16px;font-weight:600}
+.dw-dot{width:16px;height:16px;border-radius:50%;background:#fff;opacity:.35;animation:dw-blink 1.3s ease-in-out infinite}
+@keyframes dw-blink{50%{opacity:.95}}
 
 /* Beneficios */
-.dw-perks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.dw-perk{background:var(--sage);border-radius:10px;padding:14px 10px;font-weight:800;font-size:15px;text-align:center}
-.dw-perk span{display:block;font-size:22px;margin-bottom:2px}
+.dw-perks{display:flex;flex-direction:column;gap:12px}
+.dw-perk{display:flex;gap:12px;align-items:center;text-align:left}
+.dw-perk-i{flex:0 0 40px;height:40px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:19px}
+.dw-perk b{display:block;font-size:15px;font-weight:600}
+.dw-perk p{font-size:13px;color:var(--grey)}
 
-/* Confianza: franja chica */
-.dw-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:13px;font-weight:700;color:var(--grey);margin-top:14px}
-.dw-trust i{font-style:normal;color:var(--rose-dk)}
+/* Unisex */
+.dw-duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dw-duo .dw-ph,.dw-duo-img{aspect-ratio:3/4;min-height:0}
+.dw-duo-img img{height:100%;object-fit:cover}
+.dw-duo-img{border-radius:6px;overflow:hidden;background:#fafafa}
+.dw-who{display:block;text-align:center;font-weight:700;font-size:13px;letter-spacing:1px;margin-top:8px;text-transform:uppercase}
 
-/* 1 conjunto = 3 looks */
-.dw-looks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.dw-look .dw-ph{min-height:190px;font-size:12px;padding:8px}
-.dw-look b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.5px;margin-top:8px;line-height:1.2}
-.dw-duo{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:14px}
-.dw-duo>*{border-right:2px solid var(--ink)}
-.dw-duo>*:nth-child(2n){border-right:0}
-.dw-duo .dw-ph{border:0;border-radius:0;min-height:100%}
-.dw-cap{background:var(--ink);color:#fff;padding:10px 6px;font-size:12px}
-.dw-cap b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--rose)}
+/* Características */
+.dw-spec{width:100%;border-collapse:collapse;font-size:14px;border-radius:6px;overflow:hidden}
+.dw-spec th{width:42%;text-align:left;font-weight:600;background:#ebebeb;padding:11px 12px}
+.dw-spec td{padding:11px 12px;background:#f5f5f5}
+.dw-spec tr:nth-child(2n) th{background:#f5f5f5}
+.dw-spec tr:nth-child(2n) td{background:#fff}
+.dw-list{margin:14px 0 0;padding-left:18px;font-size:15px}
+.dw-list li{margin-bottom:6px}
 
-/* Detalles */
-.dw-feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;text-align:left}
-.dw-feat{border:2px solid var(--ink);border-radius:10px;padding:14px}
-.dw-feat b{display:block;font-size:14px;text-transform:uppercase;letter-spacing:.3px}
-.dw-feat p{font-size:13px;color:var(--grey);margin-top:2px}
-.dw-feat span{display:inline-block;background:var(--rose);border-radius:4px;font-size:11px;font-weight:900;padding:2px 6px;margin-bottom:8px}
-
-/* Prueba social */
-.dw-rating{background:var(--sage);padding:40px 16px;text-align:center}
-.dw-big{font-size:72px;font-weight:900;line-height:1;letter-spacing:-3px;margin:4px 0}
-.dw-big small{font-size:30px;color:var(--grey);letter-spacing:0}
-.dw-stars{color:var(--star);font-size:24px;letter-spacing:4px}
-.dw-gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 14px;margin:18px -16px 0;-webkit-overflow-scrolling:touch}
+/* Opiniones */
+.dw-rate{display:flex;align-items:center;gap:14px}
+.dw-big{font-size:52px;font-weight:300;line-height:1;color:var(--blue)}
+.dw-stars{color:var(--star);font-size:20px;letter-spacing:2px}
+.dw-gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px -16px 0;padding:0 16px 6px;-webkit-overflow-scrolling:touch}
 .dw-gal::-webkit-scrollbar{display:none}
-.dw-gal-item{flex:0 0 70%;max-width:310px;scroll-snap-align:center;position:relative;border-radius:10px;overflow:hidden;border:2px solid var(--ink)}
-.dw-gal-item .dw-ph{border:0;border-radius:0;min-height:360px;background:repeating-linear-gradient(45deg,#fff,#fff 12px,#f2f4ee 12px,#f2f4ee 24px)}
-.dw-gal-tag{position:absolute;left:10px;bottom:10px;background:var(--ink);color:#fff;border-radius:4px;padding:6px 10px;font-size:12px;font-weight:800}
-.dw-gal-tag i{font-style:normal;color:var(--rose)}
+.dw-gal-item{flex:0 0 64%;max-width:280px;scroll-snap-align:start;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.dw-gal-item .dw-ph{border:0;border-radius:0;min-height:300px}
+.dw-gal-item p{padding:8px 10px;font-size:13px}
 
 /* Comparación */
-.dw-cmp{width:100%;border-collapse:separate;border-spacing:0;border:2px solid var(--ink);border-radius:10px;overflow:hidden;text-align:left}
-.dw-cmp th,.dw-cmp td{padding:14px 10px;border-bottom:1px solid #e4e4e4;vertical-align:middle}
+.dw-cmp{width:100%;border-collapse:collapse;font-size:14px}
+.dw-cmp th,.dw-cmp td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:center}
+.dw-cmp td:first-child,.dw-cmp th:first-child{text-align:left;font-weight:500}
+.dw-cmp thead th{font-size:12px;color:var(--grey);font-weight:600}
 .dw-cmp tr:last-child td{border-bottom:0}
-.dw-cmp thead th{background:var(--ink);color:#fff;font-size:12px;text-align:center;letter-spacing:1px;border-bottom:0}
-.dw-cmp thead th.dw-us{color:var(--rose)}
-.dw-cmp td:first-child{font-weight:700;font-size:15px}
-.dw-cmp td.dw-us{background:var(--rose-lt);text-align:center;width:27%}
-.dw-cmp td.dw-them{text-align:center;width:24%}
-.dw-ok,.dw-no{display:inline-flex;width:32px;height:32px;border-radius:50%;align-items:center;justify-content:center;font-weight:900}
-.dw-ok{background:var(--ink);color:var(--rose)}
-.dw-no{background:#eee;color:#bbb}
+.dw-ok{color:var(--green);font-weight:800;font-size:18px}
+.dw-no{color:#c4c4c4;font-weight:800;font-size:18px}
 
-/* Pasos */
-.dw-steps{text-align:left;max-width:420px;margin:0 auto}
-.dw-step{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:2px solid var(--ink)}
-.dw-step:last-child{border-bottom:0}
-.dw-n{font-size:40px;font-weight:900;line-height:.9;color:var(--rose);-webkit-text-stroke:1.5px var(--ink);min-width:58px}
-.dw-step b{display:block;font-size:17px;text-transform:uppercase}
+/* Pasos (mismo formato que la otra landing) */
+.dw-steps{text-align:center;padding:8px 0}
+.dw-step{margin:0 auto 26px;max-width:330px}
+.dw-step:last-child{margin-bottom:6px}
+.dw-num{width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:23px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.dw-step h3{font-size:19px;margin:0 0 4px;font-weight:700;color:var(--txt)}
 .dw-step p{color:var(--grey);font-size:15px}
 
-/* FAQ */
-.dw-faq{text-align:left;max-width:560px;margin:0 auto}
-.dw-faq details{border-bottom:2px solid var(--ink)}
-.dw-faq summary{cursor:pointer;list-style:none;padding:16px 36px 16px 2px;font-weight:800;position:relative}
-.dw-faq summary::-webkit-details-marker{display:none}
-.dw-faq summary:after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:900;color:var(--rose-dk)}
-.dw-faq details[open] summary:after{content:"–"}
-.dw-faq details p{padding:0 2px 16px;color:#555}
+/* Preguntas */
+.dw-q{padding:12px 0;border-bottom:1px solid var(--line)}
+.dw-q:last-child{border-bottom:0}
+.dw-q b{display:block;font-weight:500;font-size:15px}
+.dw-q p{color:var(--grey);font-size:14px;margin-top:4px;padding-left:16px;position:relative}
+.dw-q p:before{content:"↳";position:absolute;left:0}
 
 /* Oferta final */
-.dw-cta{background:var(--ink);border-radius:12px;padding:34px 20px 26px;color:#fff;margin:0 16px;text-align:center;position:relative;overflow:hidden}
-.dw-cta:before{content:"DWCLTHS";position:absolute;right:-14px;top:-10px;font-size:84px;font-weight:900;color:rgba(242,123,176,.10);letter-spacing:-3px;transform:rotate(-8deg)}
-.dw-cta-big{font-size:64px;white-space:nowrap;font-weight:900;line-height:.9;margin:10px 0 8px;letter-spacing:-3px;color:var(--rose);position:relative}
-.dw-price{font-size:18px;margin-bottom:10px;position:relative}
-.dw-price s{color:#8b8b8b;margin-right:8px}
-.dw-price b{font-size:28px}
-.dw-cta h3{font-size:19px;line-height:1.25;margin:0;font-weight:800;color:#fff;text-transform:uppercase;position:relative}
-.dw-btn{display:block;background:var(--rose);color:var(--ink)!important;text-decoration:none!important;font-weight:900;letter-spacing:3px;font-size:18px;padding:19px;border-radius:999px;margin:22px auto 14px;max-width:360px;position:relative;animation:dw-pulse 2.2s ease-in-out infinite}
-@keyframes dw-pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(242,123,176,.5)}50%{transform:scale(1.03);box-shadow:0 0 0 10px rgba(242,123,176,0)}}
-.dw-cta .dw-trust{color:#bdbdbd;margin-top:0}
-.dw-cta .dw-trust i{color:var(--rose)}
+.dw-buy{text-align:left}
+.dw-old{color:var(--grey);text-decoration:line-through;font-size:15px}
+.dw-now{display:flex;align-items:baseline;gap:10px;margin:2px 0 4px}
+.dw-now b{font-size:36px;font-weight:400}
+.dw-now span{color:var(--green);font-size:18px;font-weight:600}
+.dw-btn{display:block;text-align:center;background:var(--blue);color:#fff!important;text-decoration:none!important;font-weight:600;font-size:17px;padding:15px;border-radius:6px;margin:18px 0 10px;animation:dw-pulse 2.4s ease-in-out infinite}
+@keyframes dw-pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,131,250,.45)}50%{box-shadow:0 0 0 9px rgba(52,131,250,0)}}
+.dw-safe{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--grey);margin-top:12px}
+.dw-safe b{color:var(--txt);font-weight:600}
 @media (prefers-reduced-motion:reduce){.dw-btn,.dw-dot{animation:none}}
 </style>
 
@@ -147,121 +135,132 @@
   })();
   </script>
 
-  <div class="dw-perks">
-    <div class="dw-perk"><span>📦</span>Envío gratis a todo el país</div>
-    <div class="dw-perk"><span>🔥</span>40% OFF hoy</div>
-  </div>
+  <div class="dw-wrap" style="margin-top:16px">
 
-  <!-- 2. GANCHO -->
-  <div class="dw-sec">
-    <span class="dw-tag rose">Conjunto oversize baggy · Rose</span>
-    <h2 class="dw-h2">El conjunto<br>del <em>verano</em></h2>
-    <p class="dw-sub">Remera oversize blanca + bermuda baggy rose.<br><b>Fresco, cómodo y con toda la onda.</b></p>
-    <div class="dw-frame"><img src="https://cdn.shopify.com/s/files/1/0854/2781/4653/files/WhatsAppImage2026-12-07at23.59.13.jpg?v=1796698884&width=900" alt="Conjunto oversize baggy rose DEWCLOTHES puesto"></div>
-    <div class="dw-trust"><span><i>✓</i> Marca registrada · Since 2020</span><span><i>✓</i> 1.248 reseñas</span><span><i>✓</i> No se achica</span></div>
-  </div>
-
-  <!-- 3. GUÍA DE TALLES -->
-  <div class="dw-sec" style="padding-top:6px">
-    <span class="dw-tag">Talles S · M · L · XL · 2XL</span>
-    <h2 class="dw-h2" style="font-size:26px">Encontrá tu talle<br>antes de elegir</h2>
-    <p class="dw-sub">Es oversize: si lo querés más al cuerpo, <b>elegí un talle menos.</b></p>
-    <div class="dw-ph" style="min-height:420px">📷 Guía de talles</div><!-- <img src="URL" alt="Guía de talles DEWCLOTHES" style="border-radius:10px"> -->
-  </div>
-
-  <!-- 4. 1 CONJUNTO = 3 LOOKS -->
-  <div class="dw-sec" style="padding-top:6px">
-    <h2 class="dw-h2">1 conjunto.<br><em>3 looks.</em></h2>
-    <p class="dw-sub">Usalo junto o separá las prendas y combinalas con lo que ya tenés.</p>
-    <div class="dw-looks">
-      <div class="dw-look"><div class="dw-ph">📷 Look 1</div><b>Conjunto completo</b></div><!-- <img src="URL" alt="Conjunto completo" style="border-radius:10px"> -->
-      <div class="dw-look"><div class="dw-ph">📷 Look 2</div><b>Remera + jean</b></div>
-      <div class="dw-look"><div class="dw-ph">📷 Look 3</div><b>Bermuda + top</b></div>
-    </div>
-    <div class="dw-frame" style="margin-top:22px">
-      <div class="dw-duo">
-        <div class="dw-ph">📷 Remera sola</div><!-- <img src="URL" alt="Remera oversize blanca DEWCLOTHES"> -->
-        <img src="https://cdn.shopify.com/s/files/1/0854/2781/4653/files/WhatsApp_Image_2026-12-07_at_23.59.14.jpg?v=1796698896&width=700" alt="Bermuda baggy rose DEWCLOTHES" loading="lazy">
-        <div class="dw-cap"><b>Remera oversize</b>Blanca · logo rose</div>
-        <div class="dw-cap"><b>Bermuda baggy</b>Rose · logo blanco</div>
+    <!-- 2. BENEFICIOS -->
+    <div class="dw-box">
+      <div class="dw-perks">
+        <div class="dw-perk"><div class="dw-perk-i">🚚</div><div><b class="dw-green">Envío gratis a todo el país</b><p>Con seguimiento de tu pedido.</p></div></div>
+        <div class="dw-perk"><div class="dw-perk-i">🏷️</div><div><b><span class="dw-green">40% OFF</span> solo por hoy</b><p>Antes $95.000, hoy $57.000.</p></div></div>
+        <div class="dw-perk"><div class="dw-perk-i">🛡️</div><div><b>Marca registrada desde 2020</b><p>1.248 reseñas verificadas · Cambio de talle.</p></div></div>
       </div>
     </div>
-  </div>
 
-  <!-- 5. DETALLES -->
-  <div class="dw-sec" style="padding-top:6px">
-    <h2 class="dw-h2">Grande<br><em>a propósito</em></h2>
-    <p class="dw-sub">Cada detalle pensado para que te quede holgado y con caída.</p>
-    <div class="dw-ph" style="min-height:340px">📷 Primer plano de la tela / el logo DWCLTHS</div><!-- <img src="URL" alt="Detalle DEWCLOTHES" style="border-radius:10px"> -->
-    <div class="dw-feats">
-      <div class="dw-feat"><span>01</span><b>Hombro caído</b><p>Corte oversize, caída holgada.</p></div>
-      <div class="dw-feat"><span>02</span><b>Largo baggy</b><p>Bermuda ancha, por debajo de la rodilla.</p></div>
-      <div class="dw-feat"><span>03</span><b>Cintura elástica</b><p>Se acomoda sola, sin cinturón.</p></div>
-      <div class="dw-feat"><span>04</span><b>Bolsillos</b><p>Para el celu y las llaves.</p></div>
+    <!-- 3. GANCHO UNISEX -->
+    <div class="dw-box">
+      <span class="dw-badge dw-b-orange">MÁS VENDIDO</span> <span class="dw-badge dw-b-dark">UNISEX</span>
+      <h2 class="dw-h2" style="margin-top:10px">El conjunto oversize que usan todos</h2>
+      <p class="dw-sub">Remera oversize + bermuda baggy. Mismo corte, mismo flow, para él y para ella.</p>
+      <div class="dw-duo">
+        <div><div class="dw-duo-img"><img src="https://cdn.shopify.com/s/files/1/0854/2781/4653/files/WhatsAppImage2026-12-07at23.59.13.jpg?v=1796698884&width=600" alt="Conjunto oversize baggy DEWCLOTHES puesto"></div><span class="dw-who">Ella</span></div>
+        <div><div class="dw-ph">📷 Foto de un chico con el conjunto</div><!-- <img src="URL" alt="Conjunto DEWCLOTHES en hombre" style="border-radius:6px"> --><span class="dw-who">Él</span></div>
+      </div>
     </div>
-  </div>
 
-  <!-- 6. PRUEBA SOCIAL + FOTOS DE CLIENTES (copiá un dw-gal-item para sumar más) -->
-  <div class="dw-rating">
-    <span class="dw-tag">DEWCLOTHES® Streetwear Club</span>
-    <div class="dw-big">4.9<small> / 5</small></div>
-    <div class="dw-stars">★★★★★</div>
-    <p style="margin-top:6px;color:var(--grey)">Basado en <b style="color:var(--ink)">1.248 reseñas verificadas</b></p>
-    <div class="dw-gal">
-      <div class="dw-gal-item"><div class="dw-ph">📷 Foto de cliente 1</div><!-- <img src="URL" alt="Cliente con DEWCLOTHES"> --><span class="dw-gal-tag"><i>✓</i> Compra verificada</span></div>
-      <div class="dw-gal-item"><div class="dw-ph">📷 Foto de cliente 2</div><span class="dw-gal-tag"><i>✓</i> Compra verificada</span></div>
-      <div class="dw-gal-item"><div class="dw-ph">📷 Foto de cliente 3</div><span class="dw-gal-tag"><i>✓</i> Compra verificada</span></div>
-      <div class="dw-gal-item"><div class="dw-ph">📷 Foto de cliente 4</div><span class="dw-gal-tag"><i>✓</i> Compra verificada</span></div>
+    <!-- 4. GUÍA DE TALLES -->
+    <div class="dw-box">
+      <h2 class="dw-h2">Guía de talles</h2>
+      <p class="dw-sub">Talles S, M, L, XL y 2XL, unisex. Es oversize: si lo querés más al cuerpo, elegí un talle menos.</p>
+      <div class="dw-ph" style="min-height:420px">📷 Guía de talles</div><!-- <img src="URL" alt="Guía de talles DEWCLOTHES" style="border-radius:6px"> -->
     </div>
-    <p style="font-size:13px;color:var(--grey)">Deslizá para ver más →</p>
-  </div>
 
-  <!-- 7. COMPARACIÓN -->
-  <div class="dw-sec">
-    <h2 class="dw-h2" style="font-size:28px;margin-bottom:20px">DEWCLOTHES<br><em>vs el resto</em></h2>
-    <table class="dw-cmp">
-      <thead><tr><th></th><th class="dw-us">DWCLTHS</th><th>Otros</th></tr></thead>
-      <tbody>
-        <tr><td>Oversize y baggy de verdad</td><td class="dw-us"><span class="dw-ok">✓</span></td><td class="dw-them"><span class="dw-no">✗</span></td></tr>
-        <tr><td>No se achica al lavarlo</td><td class="dw-us"><span class="dw-ok">✓</span></td><td class="dw-them"><span class="dw-no">✗</span></td></tr>
-        <tr><td>Remera y bermuda que combinan</td><td class="dw-us"><span class="dw-ok">✓</span></td><td class="dw-them"><span class="dw-no">✗</span></td></tr>
-        <tr><td>40% OFF + envío gratis</td><td class="dw-us"><span class="dw-ok">✓</span></td><td class="dw-them"><span class="dw-no">✗</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- 8. PASOS -->
-  <div class="dw-sec" style="padding-top:6px">
-    <h2 class="dw-h2" style="font-size:28px;margin-bottom:10px">Así de fácil</h2>
-    <div class="dw-steps">
-      <div class="dw-step"><div class="dw-n">01</div><div><b>Elegí tu talle</b><p>Del S al 2XL. Mirá la guía y elegí el tuyo.</p></div></div>
-      <div class="dw-step"><div class="dw-n">02</div><div><b>Aprovechá el 40% OFF</b><p>Te lo llevás a $57.000 en vez de $95.000.</p></div></div>
-      <div class="dw-step"><div class="dw-n">03</div><div><b>Llega gratis</b><p>Envío gratis a todo el país, con seguimiento.</p></div></div>
+    <!-- 5. FOTOS DEL PRODUCTO -->
+    <div class="dw-box">
+      <h2 class="dw-h2">Las dos prendas del conjunto</h2>
+      <p class="dw-sub">Usalas juntas o combinalas por separado con lo que ya tenés.</p>
+      <div class="dw-duo">
+        <div><div class="dw-ph">📷 Remera sola</div><!-- <img src="URL" alt="Remera oversize blanca DEWCLOTHES" style="border-radius:6px"> --><span class="dw-who">Remera oversize</span></div>
+        <div><div class="dw-duo-img"><img src="https://cdn.shopify.com/s/files/1/0854/2781/4653/files/WhatsApp_Image_2026-12-07_at_23.59.14.jpg?v=1796698896&width=600" alt="Bermuda baggy DEWCLOTHES" loading="lazy"></div><span class="dw-who">Bermuda baggy</span></div>
+      </div>
+      <div class="dw-ph" style="min-height:300px;margin-top:12px">📷 Primer plano de la tela / el logo</div><!-- <img src="URL" alt="Detalle DEWCLOTHES" style="border-radius:6px;margin-top:12px"> -->
     </div>
-  </div>
 
-  <!-- 9. PREGUNTAS FRECUENTES -->
-  <div class="dw-sec" style="padding-top:6px">
-    <h2 class="dw-h2" style="font-size:28px;margin-bottom:8px">Preguntas</h2>
-    <div class="dw-faq">
-      <details><summary>¿Viene el conjunto completo?</summary><p>Sí: remera oversize + bermuda baggy, en el talle que elijas.</p></details>
-      <details><summary>¿Qué talle me pido?</summary><p>Mirá la guía de talles. Como es oversize, si lo querés más al cuerpo elegí un talle menos.</p></details>
-      <details><summary>¿Se achica al lavarlo?</summary><p>No. Lavalo del revés con agua fría y sin secarropas, y queda como nuevo.</p></details>
-      <details><summary>¿El envío tiene costo?</summary><p>No, es gratis a todo el país y te pasamos el seguimiento.</p></details>
-      <details><summary>¿Y si no me queda?</summary><p>Tenés cambio de talle. Escribinos por WhatsApp o Instagram y lo resolvemos.</p></details>
+    <!-- 6. CARACTERÍSTICAS -->
+    <div class="dw-box">
+      <h2 class="dw-h2" style="margin-bottom:14px">Características principales</h2>
+      <table class="dw-spec">
+        <tr><th>Marca</th><td>DEWCLOTHES®</td></tr>
+        <tr><th>Género</th><td>Unisex</td></tr>
+        <tr><th>Incluye</th><td>Remera + bermuda</td></tr>
+        <tr><th>Corte</th><td>Oversize / baggy</td></tr>
+        <tr><th>Color</th><td>Remera blanca · bermuda rose</td></tr>
+        <tr><th>Talles</th><td>S, M, L, XL, 2XL</td></tr>
+        <tr><th>Cintura</th><td>Elástica</td></tr>
+        <tr><th>Bolsillos</th><td>Sí, laterales</td></tr>
+      </table>
+      <h3 style="font-size:16px;font-weight:600;margin:18px 0 0">Lo que tenés que saber de este producto</h3>
+      <ul class="dw-list">
+        <li>Remera con hombro caído y caída holgada.</li>
+        <li>Bermuda ancha y larga, por debajo de la rodilla.</li>
+        <li>No se achica ni se deforma con los lavados.</li>
+        <li>Logo DWCLTHS estampado en las dos prendas.</li>
+      </ul>
     </div>
-  </div>
 
-  <!-- 10. OFERTA FINAL -->
-  <div class="dw-cta">
-    <span class="dw-tag rose" style="position:relative">🔥 Solo por hoy</span>
-    <div class="dw-cta-big">40% OFF</div>
-    <div class="dw-price"><s>$95.000</s><b>$57.000</b></div>
-    <h3>Conjunto oversize baggy rose<br>+ envío gratis</h3>
-    <!-- El botón sube al principio de la página, donde están el talle y "Agregar al carrito". -->
-    <a class="dw-btn" href="#">COMPRAR AHORA →</a>
-    <div class="dw-trust"><span><i>✓</i> Marca registrada</span><span><i>✓</i> Compra segura</span><span><i>✓</i> Cambio de talle</span></div>
-  </div>
-  <div style="height:30px"></div>
+    <!-- 7. OPINIONES (copiá un dw-gal-item para sumar más) -->
+    <div class="dw-box">
+      <h2 class="dw-h2" style="margin-bottom:12px">Opiniones del producto</h2>
+      <div class="dw-rate">
+        <div class="dw-big">4.9</div>
+        <div><div class="dw-stars">★★★★★</div><p style="font-size:13px;color:var(--grey)">1.248 calificaciones verificadas</p></div>
+      </div>
+      <p style="font-size:15px;font-weight:600;margin-top:16px">Opiniones con fotos</p>
+      <div class="dw-gal">
+        <div class="dw-gal-item"><div class="dw-ph">📷 Foto de cliente 1</div><!-- <img src="URL" alt="Cliente con DEWCLOTHES"> --><p><span class="dw-stars" style="font-size:13px">★★★★★</span><br><span class="dw-green" style="font-size:12px">✓ Compra verificada</span></p></div>
+        <div class="dw-gal-item"><div class="dw-ph">📷 Foto de cliente 2</div><p><span class="dw-stars" style="font-size:13px">★★★★★</span><br><span class="dw-green" style="font-size:12px">✓ Compra verificada</span></p></div>
+        <div class="dw-gal-item"><div class="dw-ph">📷 Foto de cliente 3</div><p><span class="dw-stars" style="font-size:13px">★★★★★</span><br><span class="dw-green" style="font-size:12px">✓ Compra verificada</span></p></div>
+        <div class="dw-gal-item"><div class="dw-ph">📷 Foto de cliente 4</div><p><span class="dw-stars" style="font-size:13px">★★★★★</span><br><span class="dw-green" style="font-size:12px">✓ Compra verificada</span></p></div>
+      </div>
+    </div>
 
+    <!-- 8. COMPARACIÓN -->
+    <div class="dw-box">
+      <h2 class="dw-h2" style="margin-bottom:10px">DEWCLOTHES vs otros conjuntos</h2>
+      <table class="dw-cmp">
+        <thead><tr><th></th><th>DEWCLOTHES</th><th>Otros</th></tr></thead>
+        <tr><td>Oversize y baggy de verdad</td><td class="dw-ok">✓</td><td class="dw-no">✕</td></tr>
+        <tr><td>No se achica al lavarlo</td><td class="dw-ok">✓</td><td class="dw-no">✕</td></tr>
+        <tr><td>Unisex, del S al 2XL</td><td class="dw-ok">✓</td><td class="dw-no">✕</td></tr>
+        <tr><td>40% OFF + envío gratis</td><td class="dw-ok">✓</td><td class="dw-no">✕</td></tr>
+      </table>
+    </div>
+
+    <!-- 9. PASOS DE COMPRA -->
+    <div class="dw-box">
+      <h2 class="dw-h2 dw-h2c" style="font-size:26px;font-weight:800;margin:6px 0 24px">Dos prendas. Un solo pago.</h2>
+      <div class="dw-steps">
+        <div class="dw-step"><div class="dw-num">1</div><h3>Elegí tu talle</h3>
+          <p>Consultá la guía de talles y elegí el que mejor te queda.</p></div>
+        <div class="dw-step"><div class="dw-num">2</div><h3>Aprovechá el 40% OFF</h3>
+          <p>El conjunto completo, remera + bermuda, a $57.000 en vez de $95.000.</p></div>
+        <div class="dw-step"><div class="dw-num">3</div><h3>Llega a tu puerta gratis</h3>
+          <p>Envío gratis a todo el país. Pagás de forma segura con los medios habilitados.</p></div>
+      </div>
+    </div>
+
+    <!-- 10. PREGUNTAS -->
+    <div class="dw-box">
+      <h2 class="dw-h2" style="margin-bottom:4px">Preguntas frecuentes</h2>
+      <div class="dw-q"><b>¿Es unisex?</b><p>Sí, lo usan hombres y mujeres. Los talles son los mismos para todos.</p></div>
+      <div class="dw-q"><b>¿Viene el conjunto completo?</b><p>Sí: remera oversize + bermuda baggy, en el talle que elijas.</p></div>
+      <div class="dw-q"><b>¿Qué talle me pido?</b><p>Mirá la guía de talles. Como es oversize, si lo querés más al cuerpo elegí un talle menos.</p></div>
+      <div class="dw-q"><b>¿Se achica al lavarlo?</b><p>No. Lavalo del revés con agua fría y sin secarropas, y queda como nuevo.</p></div>
+      <div class="dw-q"><b>¿Y si no me queda?</b><p>Tenés cambio de talle. Escribinos por WhatsApp o Instagram y lo resolvemos.</p></div>
+    </div>
+
+    <!-- 11. OFERTA FINAL -->
+    <div class="dw-box dw-buy">
+      <span class="dw-badge dw-b-blue">OFERTA DEL DÍA</span>
+      <p style="font-size:17px;font-weight:600;margin:10px 0 6px">Conjunto oversize baggy · Unisex</p>
+      <span class="dw-old">$95.000</span>
+      <div class="dw-now"><b>$57.000</b><span>40% OFF</span></div>
+      <p class="dw-green">Envío gratis a todo el país</p>
+      <!-- El botón sube al principio de la página, donde están el talle y "Agregar al carrito". -->
+      <a class="dw-btn" href="#">Comprar ahora</a>
+      <div class="dw-safe"><span>🛡️</span><p><b>Compra segura.</b> Pago protegido y cambio de talle si no te queda bien.</p></div>
+      <div class="dw-safe"><span>🏷️</span><p><b>DEWCLOTHES®, marca registrada desde 2020.</b> 1.248 reseñas verificadas.</p></div>
+    </div>
+
+  </div>
+  <div style="height:24px"></div>
 </div>

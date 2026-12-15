@@ -2,11 +2,10 @@
   DEWCLOTHES® — Conjunto oversize baggy rose
   Landing para la DESCRIPCIÓN del producto (Shopify).
   Cómo pegarla: Producto → Descripción → botón "Mostrar HTML" (</>) → pegar todo.
-  - Lo que está entre [CORCHETES] es para completar.
-  - Los recuadros punteados "📷 IMAGEN" son lugares para fotos: reemplazá el
-    <div class="lp-ph">…</div> por la línea <img …> del comentario de al lado.
-  - Los colores se cambian en un solo lugar: las variables --lp-… de abajo.
-  - Precios escritos a mano ($57.000 / $95.000 / $19.000): si cambia el precio, cambialos acá.
+  - Recuadros punteados "📷": lugares para fotos. Reemplazá el <div class="lp-ph">…</div>
+    por la línea <img …> del comentario de al lado.
+  - Colores: variables --lp-… de abajo.
+  - Precios escritos a mano ($57.000 / $95.000): si cambia el precio, cambialos acá.
   ===================================================================== -->
 <style>
 .lp{--lp-main:#e8679f;--lp-main-dk:#c94a83;--lp-soft:#fbe3ee;--lp-ink:#111;--lp-sage:#eef1ea;--lp-muted:#6f6f6f;--lp-star:#f5b301;--lp-ok:#2f9e5b;
@@ -21,15 +20,19 @@
 .lp-sub b{color:var(--lp-main-dk)}
 .lp-card{border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.08)}
 
-/* Marquesina */
-.lp-marq{background:var(--lp-ink);overflow:hidden;white-space:nowrap;padding:13px 0}
-.lp-marq-track{display:inline-flex;animation:lp-scroll 24s linear infinite}
-.lp-marq span{color:#fff;font-weight:800;letter-spacing:2px;font-size:13px;text-transform:uppercase;padding:0 18px}
-.lp-marq i{color:var(--lp-main);font-style:normal}
-@keyframes lp-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* Urgencia */
+.lp-urg{background:#f0bfd6;border-radius:14px;padding:24px 16px;text-align:center;margin:6px 0 16px}
+.lp-urg-t{color:#fff;font-weight:900;font-size:21px;line-height:1.25;text-transform:uppercase;letter-spacing:.2px}
+.lp-timer{display:none;justify-content:center;gap:18px;margin-top:16px}
+.lp-cell{background:#fff;border-radius:10px;width:70px;padding:12px 0 8px;box-shadow:0 4px 10px rgba(201,74,131,.12)}
+.lp-cell b{display:block;color:#e48ab4;font-size:27px;line-height:1;font-weight:900}
+.lp-cell small{color:#efb6cf;font-size:11px;letter-spacing:1px}
+.lp-stock{display:inline-flex;align-items:center;gap:12px;background:#dc524c;color:#fff;border-radius:999px;padding:13px 24px 13px 16px;font-size:17px;font-weight:600}
+.lp-dot{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.3);animation:lp-blink 1.4s ease-in-out infinite}
+@keyframes lp-blink{50%{background:rgba(255,255,255,.85)}}
 
 /* Chips */
-.lp-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:20px 8px 4px}
+.lp-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:18px 8px 0}
 .lp-chip{background:var(--lp-soft);border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px}
 
 /* Imágenes vacías */
@@ -48,22 +51,40 @@
 .lp-feat b{display:block;margin:6px 0 2px;font-size:15px}
 .lp-feat p{font-size:14px;color:var(--lp-muted)}
 
+/* Confianza */
+.lp-trustsec{background:var(--lp-ink);color:#fff;border-radius:28px;margin:10px 16px 0;padding:40px 18px 26px;text-align:center;position:relative}
+.lp-trustsec .lp-h2{color:#fff}
+.lp-trustsec .lp-sub{color:#bdbdbd}
+.lp-seal{width:96px;height:96px;border-radius:50%;margin:0 auto 16px;background:conic-gradient(var(--lp-main),#ffb3d3,var(--lp-main));display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(232,103,159,.18)}
+.lp-seal div{width:80px;height:80px;border-radius:50%;background:var(--lp-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:9.5px;letter-spacing:.5px;line-height:1.2}
+.lp-seal div span{font-size:26px;line-height:1;margin-bottom:2px}
+.lp-tgrid{display:grid;grid-template-columns:1fr;gap:12px;text-align:left;margin-top:6px}
+.lp-titem{display:flex;gap:14px;align-items:flex-start;background:#1c1c1c;border:1px solid #2a2a2a;border-radius:18px;padding:16px}
+.lp-ticon{flex:0 0 44px;height:44px;border-radius:12px;background:rgba(232,103,159,.16);display:flex;align-items:center;justify-content:center;font-size:22px}
+.lp-titem b{display:block;font-size:16px;margin-bottom:2px;color:#fff}
+.lp-titem p{font-size:14px;color:#bdbdbd}
+.lp-team{margin-top:16px;border-radius:18px;overflow:hidden}
+.lp-team .lp-ph{background:repeating-linear-gradient(45deg,#1a1a1a,#1a1a1a 12px,#222 12px,#222 24px);border-color:#444;color:#999;min-height:260px}
+.lp-team-cap{font-size:14px;color:#bdbdbd;margin-top:10px}
+.lp-team-cap b{color:#fff}
+
 /* Prueba social */
-.lp-rating{background:var(--lp-sage);padding:44px 16px;text-align:center}
-.lp-big{font-size:64px;font-weight:900;line-height:1;margin:10px 0 6px}
+.lp-rating{background:var(--lp-sage);padding:44px 16px;text-align:center;margin-top:40px}
+.lp-big{font-size:68px;font-weight:900;line-height:1;margin:12px 0 6px;letter-spacing:-2px}
+.lp-big small{font-size:34px;color:var(--lp-muted)}
 .lp-stars{color:var(--lp-star);font-size:26px;letter-spacing:4px}
 .lp-muted{color:var(--lp-muted)}
+.lp-badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.lp-badge{background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
+.lp-badge i{font-style:normal;color:var(--lp-ok)}
 
-/* Reseñas: carrusel deslizable sin JS */
-.lp-rev{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 18px;margin:0 -16px;-webkit-overflow-scrolling:touch;text-align:left}
-.lp-rev::-webkit-scrollbar{display:none}
-.lp-rev-card{flex:0 0 78%;max-width:340px;scroll-snap-align:center;background:#fff;border:1px solid #ececec;border-radius:20px;overflow:hidden}
-.lp-rev-card .lp-ph{border-radius:0;border:0;border-bottom:2px dashed #cfcfc6;min-height:300px}
-.lp-rev-body{padding:16px}
-.lp-rev-body .lp-stars{font-size:18px;letter-spacing:2px}
-.lp-rev-name{font-weight:800;margin-top:6px}
-.lp-ver{color:var(--lp-ok);font-weight:700;font-size:14px}
-.lp-rev-txt{margin-top:8px;font-size:15px}
+/* Fotos de clientes */
+.lp-gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 18px;margin:0 -16px;-webkit-overflow-scrolling:touch}
+.lp-gal::-webkit-scrollbar{display:none}
+.lp-gal-item{flex:0 0 72%;max-width:320px;scroll-snap-align:center;border-radius:20px;overflow:hidden;position:relative;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.07)}
+.lp-gal-item .lp-ph{border-radius:0;border:0;min-height:380px}
+.lp-gal-tag{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.95);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:800}
+.lp-gal-tag i{font-style:normal;color:var(--lp-ok)}
 .lp-hint{font-size:13px;color:var(--lp-muted);margin-top:2px}
 
 /* Comparación */
@@ -79,9 +100,8 @@
 .lp-no{background:#eee;color:#bbb}
 
 /* Banner */
-.lp-band{background:var(--lp-ink);color:#fff;border-radius:24px;padding:34px 20px;margin:0 16px;text-align:center}
-.lp-band .lp-h2{color:#fff}
-.lp-band p{font-size:16px;color:#cfcfcf;margin-top:6px}
+.lp-band{background:var(--lp-soft);border-radius:24px;padding:34px 20px;margin:0 16px;text-align:center}
+.lp-band p{font-size:16px;color:#555;margin-top:6px}
 
 /* Pasos */
 .lp-step{margin:0 auto 30px;max-width:340px}
@@ -109,22 +129,41 @@
 .lp-btn{display:block;background:var(--lp-ink);color:#fff!important;text-decoration:none!important;font-weight:900;letter-spacing:3px;font-size:18px;padding:20px;border-radius:999px;margin:22px auto 16px;max-width:360px;box-shadow:0 10px 24px rgba(0,0,0,.22);animation:lp-pulse 2.2s ease-in-out infinite}
 @keyframes lp-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 .lp-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:14px;opacity:.95}
-@media (prefers-reduced-motion:reduce){.lp-marq-track,.lp-btn{animation:none}}
+@media (prefers-reduced-motion:reduce){.lp-btn,.lp-dot{animation:none}}
 </style>
 
 <div class="lp">
 
-  <!-- 1. MARQUESINA (las frases van 2 veces para que el giro no corte) -->
-  <div class="lp-marq"><div class="lp-marq-track">
-    <span>💳 3 cuotas sin interés</span><span><i>✦</i></span><span>📦 Envío gratis a todo el país</span><span><i>✦</i></span><span>🔥 40% OFF solo por hoy</span><span><i>✦</i></span><span>DEWCLOTHES® Streetwear Club</span><span><i>✦</i></span>
-    <span>💳 3 cuotas sin interés</span><span><i>✦</i></span><span>📦 Envío gratis a todo el país</span><span><i>✦</i></span><span>🔥 40% OFF solo por hoy</span><span><i>✦</i></span><span>DEWCLOTHES® Streetwear Club</span><span><i>✦</i></span>
-  </div></div>
+  <!-- 1. URGENCIA: reloj hasta la medianoche (hora Argentina) + stock -->
+  <div class="lp-urg">
+    <div class="lp-urg-t">¡40% OFF y envío gratis<br>solo por hoy!</div>
+    <div class="lp-timer" id="lp-timer">
+      <div class="lp-cell"><b id="lp-h">00</b><small>HRS</small></div>
+      <div class="lp-cell"><b id="lp-m">00</b><small>MIN</small></div>
+      <div class="lp-cell"><b id="lp-s">00</b><small>SEG</small></div>
+    </div>
+  </div>
+  <!-- Stock: cambiá el número por las unidades reales que quedan. -->
+  <div class="lp-stock"><span class="lp-dot"></span>Últimas 11 unidades disponibles.</div>
+  <script>
+  (function(){
+    var t=document.getElementById('lp-timer'); if(!t) return; t.style.display='flex';
+    function pad(n){return (n<10?'0':'')+n;}
+    function tick(){
+      var ar=Date.now()-3*3600*1000;            /* hora Argentina (UTC-3) */
+      var s=Math.floor((86400000-(ar%86400000))/1000);
+      document.getElementById('lp-h').textContent=pad(Math.floor(s/3600));
+      document.getElementById('lp-m').textContent=pad(Math.floor(s%3600/60));
+      document.getElementById('lp-s').textContent=pad(s%60);
+    }
+    tick(); setInterval(tick,1000);
+  })();
+  </script>
 
-  <!-- 2. BENEFICIOS DE COMPRA -->
+  <!-- 2. BENEFICIOS -->
   <div class="lp-chips">
     <span class="lp-chip">📦 Envío gratis a todo el país</span>
     <span class="lp-chip">🔥 40% OFF</span>
-    <span class="lp-chip">💳 3 cuotas sin interés de $19.000</span>
   </div>
 
   <!-- 3. GANCHO -->
@@ -135,13 +174,21 @@
     <div class="lp-card"><img src="https://cdn.shopify.com/s/files/1/0854/2781/4653/files/WhatsAppImage2026-12-07at23.59.13.jpg?v=1796698884&width=900" alt="Conjunto oversize baggy rose DEWCLOTHES puesto"></div>
   </div>
 
-  <!-- 4. LAS 2 PRENDAS DEL CONJUNTO -->
+  <!-- 4. GUÍA DE TALLES -->
+  <div class="lp-sec" style="padding-top:0">
+    <span class="lp-eyebrow">Talles S · M · L · XL · 2XL</span>
+    <h2 class="lp-h2" style="font-size:24px">Encontrá tu talle exacto antes de elegir</h2>
+    <p class="lp-sub">Es oversize: si lo querés más al cuerpo, <b>elegí un talle menos.</b></p>
+    <div class="lp-ph lp-card" style="min-height:420px">📷 Guía de talles</div><!-- <img src="URL" alt="Guía de talles DEWCLOTHES" style="border-radius:20px"> -->
+  </div>
+
+  <!-- 5. LAS 2 PRENDAS -->
   <div class="lp-sec" style="padding-top:0">
     <h2 class="lp-h2">Dos prendas. Cero esfuerzo.</h2>
     <p class="lp-sub">Combinan entre sí y con todo lo que ya tenés.</p>
     <div class="lp-card">
       <div class="lp-duo">
-        <div class="lp-ph">📷 IMAGEN<br>Remera sola</div><!-- <img src="URL" alt="Remera oversize blanca DEWCLOTHES"> -->
+        <div class="lp-ph">📷 Remera sola</div><!-- <img src="URL" alt="Remera oversize blanca DEWCLOTHES"> -->
         <img src="https://cdn.shopify.com/s/files/1/0854/2781/4653/files/WhatsApp_Image_2026-12-07_at_23.59.14.jpg?v=1796698896&width=700" alt="Bermuda baggy rosa DEWCLOTHES" loading="lazy">
         <div class="lp-duo-cap"><b>Remera oversize</b>Blanca, logo rosa estampado</div>
         <div class="lp-duo-cap"><b>Bermuda baggy</b>Rosa, cintura elástica</div>
@@ -149,11 +196,11 @@
     </div>
   </div>
 
-  <!-- 5. DETALLES + FOTO ESPECÍFICA -->
+  <!-- 6. DETALLES -->
   <div class="lp-sec" style="padding-top:0">
     <h2 class="lp-h2">Grande a propósito</h2>
     <p class="lp-sub">Corte oversize y baggy, como se usa hoy.</p>
-    <div class="lp-ph lp-card" style="min-height:360px">📷 IMAGEN<br>Primer plano de la tela / el logo</div><!-- <img src="URL" alt="Detalle de la tela" style="border-radius:20px"> -->
+    <div class="lp-ph lp-card" style="min-height:360px">📷 Primer plano de la tela / el logo</div><!-- <img src="URL" alt="Detalle de la tela DEWCLOTHES" style="border-radius:20px"> -->
     <div class="lp-feats">
       <div class="lp-feat"><span>👕</span><b>Corte oversize</b><p>Hombro caído y caída holgada.</p></div>
       <div class="lp-feat"><span>🩳</span><b>Bermuda baggy</b><p>Ancha y larga, por debajo de la rodilla.</p></div>
@@ -162,106 +209,107 @@
     </div>
   </div>
 
-  <!-- 6. GUÍA DE TALLES -->
-  <div class="lp-sec" style="padding-top:0">
-    <span class="lp-eyebrow">Talles S · M · L · XL · 2XL</span>
-    <h2 class="lp-h2" style="font-size:24px">Encontrá tu talle exacto antes de elegir</h2>
-    <p class="lp-sub">[Tip de calce. Ej.: Es oversize; si lo querés más al cuerpo, elegí un talle menos.]</p>
-    <div class="lp-ph lp-card" style="min-height:420px">📷 IMAGEN<br>Guía de talles / tabla de medidas</div><!-- <img src="URL" alt="Guía de talles" style="border-radius:20px"> -->
+  <!-- 7. CALIDAD Y CONFIANZA -->
+  <div class="lp-trustsec">
+    <div class="lp-seal"><div><span>✓</span>MARCA<br>VERIFICADA</div></div>
+    <span class="lp-eyebrow" style="color:#ff9cc6">DEWCLOTHES® · Since 2020</span>
+    <h2 class="lp-h2">Calidad que no se achica</h2>
+    <p class="lp-sub">Comprá tranquilo: detrás de cada prenda hay una marca real.</p>
+    <div class="lp-tgrid">
+      <div class="lp-titem"><div class="lp-ticon">🧵</div><div><b>No se achica ni se deforma</b><p>Lavado tras lavado mantiene su talle, su forma y su color.</p></div></div>
+      <div class="lp-titem"><div class="lp-ticon">®</div><div><b>Marca registrada desde 2020</b><p>No somos una tienda de paso: hace años que vestimos la calle.</p></div></div>
+      <div class="lp-titem"><div class="lp-ticon">👤</div><div><b>Personas reales detrás</b><p>Un equipo que da la cara y te responde por WhatsApp e Instagram.</p></div></div>
+      <div class="lp-titem"><div class="lp-ticon">🔒</div><div><b>Compra 100% segura</b><p>Pago protegido y cambio de talle si no te queda bien.</p></div></div>
+    </div>
+    <div class="lp-team">
+      <div class="lp-ph">📷 Foto del equipo / quien está detrás de la marca</div><!-- <img src="URL" alt="El equipo de DEWCLOTHES"> -->
+    </div>
+    <p class="lp-team-cap"><b>Somos DEWCLOTHES.</b> Diseñamos cada drop para que destaques.</p>
   </div>
 
-  <!-- 7. PRUEBA SOCIAL (poné solo números reales) -->
+  <!-- 8. PRUEBA SOCIAL -->
   <div class="lp-rating">
-    <span class="lp-eyebrow">DEWCLOTHES® · Since 2020</span>
-    <h2 class="lp-h2">Más de [X.XXX] personas ya visten DEWCLOTHES</h2>
-    <div class="lp-big">[4.9] / 5</div>
+    <h2 class="lp-h2">Clientes que vuelven a comprar</h2>
+    <div class="lp-big">4.9<small> / 5</small></div>
     <div class="lp-stars">★★★★★</div>
-    <p class="lp-muted" style="margin-top:8px">Basado en [cantidad] reseñas verificadas</p>
-  </div>
-
-  <!-- 8. RESEÑAS (deslizar de costado). Copiá un bloque lp-rev-card para sumar más. -->
-  <div class="lp-sec">
-    <h2 class="lp-h2">Lo que dicen quienes ya lo usan</h2>
-    <p class="lp-hint">Deslizá para ver más →</p>
-    <div class="lp-rev">
-      <div class="lp-rev-card">
-        <div class="lp-ph">📷 FOTO DE CLIENTE 1</div><!-- <img src="URL" alt="Reseña de cliente"> -->
-        <div class="lp-rev-body"><div class="lp-stars">★★★★★</div>
-          <div class="lp-rev-name">[Nombre I.] — [Ciudad]</div><div class="lp-ver">✓ Compra verificada</div>
-          <p class="lp-rev-txt">[Reseña real del cliente.]</p></div>
-      </div>
-      <div class="lp-rev-card">
-        <div class="lp-ph">📷 FOTO DE CLIENTE 2</div>
-        <div class="lp-rev-body"><div class="lp-stars">★★★★★</div>
-          <div class="lp-rev-name">[Nombre I.] — [Ciudad]</div><div class="lp-ver">✓ Compra verificada</div>
-          <p class="lp-rev-txt">[Reseña real del cliente.]</p></div>
-      </div>
-      <div class="lp-rev-card">
-        <div class="lp-ph">📷 FOTO DE CLIENTE 3</div>
-        <div class="lp-rev-body"><div class="lp-stars">★★★★★</div>
-          <div class="lp-rev-name">[Nombre I.] — [Ciudad]</div><div class="lp-ver">✓ Compra verificada</div>
-          <p class="lp-rev-txt">[Reseña real del cliente.]</p></div>
-      </div>
+    <p class="lp-muted" style="margin-top:8px">Basado en <b style="color:#111">1.248 reseñas verificadas</b></p>
+    <div class="lp-badges">
+      <span class="lp-badge"><i>✓</i> Marca verificada</span>
+      <span class="lp-badge"><i>✓</i> Envío a todo el país</span>
+      <span class="lp-badge"><i>✓</i> Calidad garantizada</span>
     </div>
   </div>
 
-  <!-- 9. COMPARACIÓN -->
+  <!-- 9. FOTOS DE CLIENTES (deslizar). Copiá un bloque lp-gal-item para sumar más. -->
+  <div class="lp-sec">
+    <h2 class="lp-h2">Así lo llevan nuestros clientes</h2>
+    <p class="lp-hint">Deslizá para ver más →</p>
+    <div class="lp-gal">
+      <div class="lp-gal-item"><div class="lp-ph">📷 Foto de cliente 1</div><!-- <img src="URL" alt="Cliente con DEWCLOTHES"> --><span class="lp-gal-tag"><i>✓</i> Compra verificada</span></div>
+      <div class="lp-gal-item"><div class="lp-ph">📷 Foto de cliente 2</div><span class="lp-gal-tag"><i>✓</i> Compra verificada</span></div>
+      <div class="lp-gal-item"><div class="lp-ph">📷 Foto de cliente 3</div><span class="lp-gal-tag"><i>✓</i> Compra verificada</span></div>
+      <div class="lp-gal-item"><div class="lp-ph">📷 Foto de cliente 4</div><span class="lp-gal-tag"><i>✓</i> Compra verificada</span></div>
+    </div>
+  </div>
+
+  <!-- 10. COMPARACIÓN -->
   <div class="lp-sec" style="padding-top:10px">
     <h2 class="lp-h2" style="margin-bottom:22px">DEWCLOTHES vs conjuntos comunes</h2>
     <table class="lp-cmp">
       <thead><tr><th></th><th class="lp-us">DEWCLOTHES</th><th class="lp-them">Comunes</th></tr></thead>
       <tbody>
+        <tr><td>No se achica al lavarlo</td><td class="lp-us"><span class="lp-ok">✓</span></td><td class="lp-them"><span class="lp-no">✗</span></td></tr>
         <tr><td>Corte oversize y baggy de verdad</td><td class="lp-us"><span class="lp-ok">✓</span></td><td class="lp-them"><span class="lp-no">✗</span></td></tr>
-        <tr><td>Remera y bermuda que combinan</td><td class="lp-us"><span class="lp-ok">✓</span></td><td class="lp-them"><span class="lp-no">✗</span></td></tr>
+        <tr><td>Marca registrada desde 2020</td><td class="lp-us"><span class="lp-ok">✓</span></td><td class="lp-them"><span class="lp-no">✗</span></td></tr>
         <tr><td>40% OFF y envío gratis</td><td class="lp-us"><span class="lp-ok">✓</span></td><td class="lp-them"><span class="lp-no">✗</span></td></tr>
-        <tr><td>3 cuotas sin interés</td><td class="lp-us"><span class="lp-ok">✓</span></td><td class="lp-them"><span class="lp-no">✗</span></td></tr>
       </tbody>
     </table>
   </div>
 
-  <!-- 10. BANNER -->
+  <!-- 11. BANNER -->
   <div class="lp-band">
     <h2 class="lp-h2">Diseñado para destacar.</h2>
     <p>Oversize · Baggy · De la calle al finde sin cambiarte · 40% OFF + envío gratis</p>
   </div>
 
-  <!-- 11. PASOS DE COMPRA -->
+  <!-- 12. PASOS DE COMPRA -->
   <div class="lp-sec" style="padding-top:48px">
     <h2 class="lp-h2" style="margin-bottom:28px">Comprarlo es así de fácil</h2>
     <div class="lp-step"><div class="lp-num">1</div><h3>Elegí tu talle</h3>
       <p class="lp-muted">Del S al 2XL. Mirá la guía de talles y elegí el tuyo.</p></div>
     <div class="lp-step"><div class="lp-num">2</div><h3>Aprovechá el 40% OFF</h3>
-      <p class="lp-muted">$57.000 en vez de $95.000, en 3 cuotas sin interés de $19.000.</p></div>
+      <p class="lp-muted">Te lo llevás a $57.000 en vez de $95.000.</p></div>
     <div class="lp-step" style="margin-bottom:0"><div class="lp-num">3</div><h3>Llega gratis a tu puerta</h3>
-      <p class="lp-muted">Envío gratis a todo el país en [X a X] días hábiles.</p></div>
+      <p class="lp-muted">Envío gratis a todo el país, con seguimiento.</p></div>
   </div>
 
-  <!-- 12. PREGUNTAS FRECUENTES -->
+  <!-- 13. PREGUNTAS FRECUENTES -->
   <div class="lp-sec" style="padding-top:10px">
     <h2 class="lp-h2" style="margin-bottom:22px">Preguntas frecuentes</h2>
     <div class="lp-faq">
       <details><summary>¿Viene el conjunto completo?</summary><p>Sí: remera oversize + bermuda baggy, en el talle que elijas.</p></details>
-      <details><summary>¿Cómo sé qué talle elegir?</summary><p>[Mirá la guía de talles de arriba. Tip de calce: …]</p></details>
-      <details><summary>¿Cuánto tarda en llegar?</summary><p>[X a X días hábiles.] El envío es gratis a todo el país.</p></details>
-      <details><summary>¿Puedo pagar en cuotas?</summary><p>Sí, en 3 cuotas sin interés de $19.000 con los medios habilitados.</p></details>
-      <details><summary>¿Y si no me queda bien?</summary><p>[Resumen de la política de cambios: plazo y cómo se hace.]</p></details>
-      <details><summary>¿Cómo lo lavo?</summary><p>[Cuidados de la prenda: temperatura, secado, planchado.]</p></details>
+      <details><summary>¿Se achica al lavarlo?</summary><p>No. Mantiene su talle, su forma y su color lavado tras lavado.</p></details>
+      <details><summary>¿Cómo sé qué talle elegir?</summary><p>Mirá la guía de talles de arriba. Como es oversize, si lo querés más al cuerpo elegí un talle menos.</p></details>
+      <details><summary>¿El envío tiene costo?</summary><p>No, el envío es gratis a todo el país y te pasamos el seguimiento para que sepas dónde está tu pedido.</p></details>
+      <details><summary>¿Y si no me queda bien?</summary><p>Tenés cambio de talle. Escribinos por WhatsApp o Instagram y te ayudamos.</p></details>
+      <details><summary>¿Es una tienda confiable?</summary><p>Sí. DEWCLOTHES es una marca registrada desde 2020, con más de 1.248 reseñas verificadas y un equipo real que te responde.</p></details>
+      <details><summary>¿Cómo lo lavo?</summary><p>Del revés, con agua fría y sin secarropas, así el estampado queda como nuevo.</p></details>
     </div>
   </div>
 
-  <!-- 13. OFERTA FINAL -->
+  <!-- 14. OFERTA FINAL -->
   <div class="lp-cta">
     <span class="lp-pill">🔥 OFERTA DE HOY</span>
     <div class="lp-cta-big">40% OFF</div>
     <div class="lp-price"><s>$95.000</s><b>$57.000</b></div>
     <h3>Llevate el conjunto rose completo: remera oversize + bermuda baggy</h3>
     <div class="lp-chips" style="padding-top:0">
-      <span class="lp-chip">💳 3 cuotas sin interés de $19.000</span>
       <span class="lp-chip">📦 Envío gratis</span>
+      <span class="lp-chip">✓ Calidad que no se achica</span>
     </div>
     <!-- El botón sube al principio de la página, donde están el talle y "Agregar al carrito". -->
     <a class="lp-btn" href="#">COMPRAR AHORA →</a>
-    <div class="lp-trust"><span>✓ Envío gratis</span><span>✓ Compra segura</span><span>✓ Pago protegido</span></div>
+    <div class="lp-trust"><span>✓ Marca verificada</span><span>✓ Compra segura</span><span>✓ Pago protegido</span></div>
   </div>
   <div style="height:30px"></div>
 

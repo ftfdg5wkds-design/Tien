@@ -1,0 +1,72 @@
+{%- comment -%}
+  BLOQUE DE URGENCIA: cuenta regresiva + stock real
+  Dónde va: Tienda online → Personalizar → plantilla del producto →
+  "Agregar bloque" → "Liquid personalizado" → pegar todo esto.
+  Ubicalo debajo del precio y las cuotas.
+
+  1) FECHA DE FIN DE LA OFERTA: cambiala cuando cambie la promo.
+     Formato: AAAA-MM-DDTHH:MM:SS-03:00 (el -03:00 es la hora de Argentina).
+     Cuando la fecha pasa, el reloj desaparece solo.
+  2) STOCK: muestra las unidades que de verdad quedan en Shopify
+     (el producto tiene que tener activado "Hacer seguimiento del inventario").
+     Aparece solo cuando quedan menos de "limite_stock" unidades.
+{%- endcomment -%}
+
+{%- assign fin_oferta = '2026-12-31T23:59:59-03:00' -%}
+{%- assign titulo_oferta = '¡40% OFF Y ENVÍO GRATIS!' -%}
+{%- assign limite_stock = 15 -%}
+
+{%- assign stock = 0 -%}
+{%- for v in product.variants -%}
+  {%- if v.inventory_management == 'shopify' and v.inventory_quantity > 0 -%}
+    {%- assign stock = stock | plus: v.inventory_quantity -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<style>
+.lpu-box{background:#f0c3d8;border-radius:12px;padding:22px 16px;text-align:center;margin:12px 0}
+.lpu-title{color:#fff;font-weight:800;font-size:20px;line-height:1.25;margin:0 0 14px;text-transform:uppercase}
+.lpu-timer{display:flex;justify-content:center;gap:16px}
+.lpu-cell{background:#fff;border-radius:8px;width:66px;padding:10px 0 6px}
+.lpu-cell b{display:block;color:#e8a9c6;font-size:24px;line-height:1}
+.lpu-cell small{color:#e8bcd1;font-size:11px;letter-spacing:1px}
+.lpu-stock{display:inline-flex;align-items:center;gap:12px;background:#d9534f;color:#fff;border-radius:999px;padding:12px 22px 12px 16px;font-size:16px;margin:4px 0 12px}
+.lpu-dot{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.35);animation:lpu-blink 1.4s ease-in-out infinite}
+@keyframes lpu-blink{50%{background:rgba(255,255,255,.85)}}
+</style>
+
+<div class="lpu-box" id="lpu-box" data-end="{{ fin_oferta }}" hidden>
+  <p class="lpu-title">{{ titulo_oferta }}<br>SOLO POR HOY</p>
+  <div class="lpu-timer">
+    <div class="lpu-cell"><b id="lpu-h">00</b><small>HRS</small></div>
+    <div class="lpu-cell"><b id="lpu-m">00</b><small>MIN</small></div>
+    <div class="lpu-cell"><b id="lpu-s">00</b><small>SEG</small></div>
+  </div>
+</div>
+
+{%- if stock > 0 and stock < limite_stock -%}
+  <div class="lpu-stock"><span class="lpu-dot"></span>
+    {%- if stock == 1 -%}¡Última unidad disponible!{%- else -%}Últimas {{ stock }} unidades disponibles.{%- endif -%}
+  </div>
+{%- endif -%}
+
+<script>
+(function(){
+  var box=document.getElementById('lpu-box'); if(!box) return;
+  var end=new Date(box.getAttribute('data-end')).getTime();
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var left=end-Date.now();
+    if(isNaN(end)||left<=0){box.hidden=true;return;}
+    box.hidden=false;
+    var t=Math.floor(left/1000);
+    // Muestra el tiempo que falta para que termine hoy, o el fin de la oferta si es antes.
+    var now=new Date(), mid=new Date(now); mid.setHours(24,0,0,0);
+    var hoy=Math.floor((mid-now)/1000); if(hoy<t) t=hoy;
+    document.getElementById('lpu-h').textContent=pad(Math.floor(t/3600));
+    document.getElementById('lpu-m').textContent=pad(Math.floor(t%3600/60));
+    document.getElementById('lpu-s').textContent=pad(t%60);
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script>

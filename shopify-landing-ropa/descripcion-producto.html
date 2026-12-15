@@ -133,6 +133,11 @@
 .dw-now span{color:var(--green);font-size:18px;font-weight:600}
 .dw-btn{display:block;text-align:center;background:var(--blue);color:#fff!important;text-decoration:none!important;font-weight:600;font-size:17px;padding:15px;border-radius:6px;margin:18px 0 10px;animation:dw-pulse 2.4s ease-in-out infinite}
 @keyframes dw-pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,131,250,.45)}50%{box-shadow:0 0 0 9px rgba(52,131,250,0)}}
+.dw .dw-buy-t{font-size:15px;font-weight:600;margin:18px 0 8px}
+.dw-sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.dw-size{display:block;text-align:center;background:var(--blue);color:#fff!important;text-decoration:none!important;font-weight:700;font-size:16px;padding:14px 0;border-radius:6px}
+.dw-size:active{opacity:.85}
+.dw .dw-buy-n{font-size:12px;color:var(--grey);text-align:center;margin-top:8px}
 .dw-safe{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--grey);margin-top:12px}
 .dw-safe b{color:var(--txt);font-weight:600}
 @media (prefers-reduced-motion:reduce){.dw-btn,.dw-dot{animation:none}}
@@ -312,7 +317,10 @@
       <span class="dw-old">$95.000</span>
       <div class="dw-now"><b>$57.000</b><span>40% OFF</span></div>
       <p class="dw-green">Envío gratis a todo el país</p>
-      <a class="dw-btn" href="https://dewclothes.shop/cart">Comprar ahora</a>
+      <!-- Cada talle lleva directo al checkout con 1 conjunto de ese talle (link permanente de Shopify). -->
+      <p class="dw-buy-t">Comprar ahora · elegí tu talle</p>
+      <div class="dw-sizes"><a class="dw-size" href="https://dewclothes.shop/cart/72347334836477:1">S</a><a class="dw-size" href="https://dewclothes.shop/cart/72347334803709:1">M</a><a class="dw-size" href="https://dewclothes.shop/cart/72347334770941:1">L</a><a class="dw-size" href="https://dewclothes.shop/cart/72347334738173:1">XL</a><a class="dw-size" href="https://dewclothes.shop/cart/72347334672637:1">2XL</a></div>
+      <p class="dw-buy-n">Tocá tu talle y vas directo a pagar.</p>
       <div class="dw-safe"><span>🛡️</span><p><b>Compra segura.</b> Pago protegido y cambio de talle si no te queda bien.</p></div>
       <div class="dw-safe"><span>🏷️</span><p><b>DEWCLOTHES®, marca registrada desde 2020.</b> 1.248 reseñas verificadas.</p></div>
     </div>

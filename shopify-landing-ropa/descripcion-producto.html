@@ -8,7 +8,7 @@
   - Precios escritos a mano ($57.000 / $95.000): si cambia el precio, cambialos acá.
   ===================================================================== -->
 <style>
-.dw{--ink:#1a1a1a;--txt:rgba(0,0,0,.9);--grey:rgba(0,0,0,.55);--line:#e6e6e6;--bg:#f5f5f5;--blue:#3483fa;--blue-lt:#e3edfb;--green:#00a650;--orange:#ff7733;--red:#e23c3c;--star:#3483fa;
+.dw{--ink:#1a1a1a;--txt:rgba(0,0,0,.9);--grey:rgba(0,0,0,.55);--line:#e6e6e6;--bg:#f5f5f5;--blue:#3483fa;--blue-lt:#e3edfb;--green:#00a650;--orange:#ff7733;--red:#e23c3c;--star:#ff9f1a;
   color:var(--txt);line-height:1.45;overflow:hidden;font-size:16px;font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 .dw *{box-sizing:border-box}
 .dw p{margin:0}
@@ -63,7 +63,7 @@
 
 /* Opiniones */
 .dw-rate{display:flex;align-items:center;gap:14px}
-.dw-big{font-size:52px;font-weight:300;line-height:1;color:var(--blue)}
+.dw-big{font-size:52px;font-weight:300;line-height:1;color:var(--txt)}
 .dw-stars{color:var(--star);font-size:20px;letter-spacing:2px}
 .dw-gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px -16px 0;padding:0 16px 6px;-webkit-overflow-scrolling:touch}
 .dw-gal::-webkit-scrollbar{display:none}
@@ -78,7 +78,7 @@
 .dw-cmp thead th{font-size:12px;color:var(--grey);font-weight:600}
 .dw-cmp tr:last-child td{border-bottom:0}
 .dw-ok{color:var(--green);font-weight:800;font-size:18px}
-.dw-no{color:#c4c4c4;font-weight:800;font-size:18px}
+.dw-no{color:var(--red);font-weight:800;font-size:18px}
 
 /* Pasos (mismo formato que la otra landing) */
 .dw-steps{text-align:center;padding:8px 0}
@@ -88,12 +88,14 @@
 .dw-step h3{font-size:19px;margin:0 0 4px;font-weight:700;color:var(--txt)}
 .dw-step p{color:var(--grey);font-size:15px}
 
-/* Preguntas */
-.dw-q{padding:12px 0;border-bottom:1px solid var(--line)}
-.dw-q:last-child{border-bottom:0}
-.dw-q b{display:block;font-weight:500;font-size:15px}
-.dw-q p{color:var(--grey);font-size:14px;margin-top:4px;padding-left:16px;position:relative}
-.dw-q p:before{content:"↳";position:absolute;left:0}
+/* Preguntas (desplegables) */
+.dw-faq details{border-bottom:1px solid var(--line)}
+.dw-faq details:last-child{border-bottom:0}
+.dw-faq summary{cursor:pointer;list-style:none;padding:14px 34px 14px 0;font-weight:500;font-size:15px;position:relative}
+.dw-faq summary::-webkit-details-marker{display:none}
+.dw-faq summary:after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.dw-faq details[open] summary:after{transform:translateY(-30%) rotate(-135deg)}
+.dw-faq details p{color:var(--grey);font-size:14px;padding:0 0 14px}
 
 /* Oferta final */
 .dw-buy{text-align:left}
@@ -241,11 +243,13 @@
     <!-- 10. PREGUNTAS -->
     <div class="dw-box">
       <h2 class="dw-h2" style="margin-bottom:4px">Preguntas frecuentes</h2>
-      <div class="dw-q"><b>¿Es unisex?</b><p>Sí, lo usan hombres y mujeres. Los talles son los mismos para todos.</p></div>
-      <div class="dw-q"><b>¿Viene el conjunto completo?</b><p>Sí: remera oversize + bermuda baggy, en el talle que elijas.</p></div>
-      <div class="dw-q"><b>¿Qué talle me pido?</b><p>Mirá la guía de talles. Como es oversize, si lo querés más al cuerpo elegí un talle menos.</p></div>
-      <div class="dw-q"><b>¿Se achica al lavarlo?</b><p>No. Lavalo del revés con agua fría y sin secarropas, y queda como nuevo.</p></div>
-      <div class="dw-q"><b>¿Y si no me queda?</b><p>Tenés cambio de talle. Escribinos por WhatsApp o Instagram y lo resolvemos.</p></div>
+      <div class="dw-faq">
+      <details><summary>¿Es unisex?</summary><p>Sí, lo usan hombres y mujeres. Los talles son los mismos para todos.</p></details>
+      <details><summary>¿Viene el conjunto completo?</summary><p>Sí: remera oversize + bermuda baggy, en el talle que elijas.</p></details>
+      <details><summary>¿Qué talle me pido?</summary><p>Mirá la guía de talles. Como es oversize, si lo querés más al cuerpo elegí un talle menos.</p></details>
+      <details><summary>¿Se achica al lavarlo?</summary><p>No. Lavalo del revés con agua fría y sin secarropas, y queda como nuevo.</p></details>
+      <details><summary>¿Y si no me queda?</summary><p>Tenés cambio de talle. Escribinos por WhatsApp o Instagram y lo resolvemos.</p></details>
+      </div>
     </div>
 
     <!-- 11. OFERTA FINAL -->

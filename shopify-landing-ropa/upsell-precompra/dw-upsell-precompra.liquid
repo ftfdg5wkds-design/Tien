@@ -115,8 +115,13 @@
     {%- unless p.available -%}{%- continue -%}{%- endunless -%}
     {%- assign shown = shown | plus: 1 -%}
     {%- assign v = p.selected_or_first_available_variant -%}
+    {%- assign optnames = p.options | join: ' / ' | downcase -%}
     <div class="dwu-p" data-name="{{ p.title | escape }}">
-      <div class="dwu-p-img">{%- if p.featured_image -%}{{ p.featured_image | image_url: width: 240 | image_tag: alt: p.title, loading: 'lazy' }}{%- endif -%}</div>
+      <div class="dwu-p-img">
+        {%- if p.featured_image -%}
+          <img class="dwu-pi" src="{{ p.featured_image | image_url: width: 240 }}" data-def="{{ p.featured_image | image_url: width: 240 }}" alt="{{ p.title | escape }}" width="240" height="240" loading="lazy">
+        {%- endif -%}
+      </div>
       <div class="dwu-p-b">
         <p class="dwu-p-t">{{ p.title }}</p>
         <div class="dwu-old">{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money_without_trailing_zeros }}{% endif %}</div>
@@ -125,16 +130,16 @@
           {%- if p.has_only_default_variant -%}
             <select class="dwu-v" hidden aria-hidden="true"><option value="{{ v.id }}" data-price="{{ v.price }}" data-cmp="{{ v.compare_at_price | default: 0 }}" selected>{{ v.title }}</option></select>
           {%- else -%}
-            <select class="dwu-v" aria-label="Elegí talle">
-              <option value="" selected disabled>Elegí talle</option>
+            <select class="dwu-v" aria-label="Elegí {{ optnames | escape }}">
+              <option value="" selected disabled>Elegí {{ optnames }}</option>
               {%- for var in p.variants -%}
-                <option value="{{ var.id }}" data-price="{{ var.price }}" data-cmp="{{ var.compare_at_price | default: 0 }}" {% unless var.available %}disabled{% endunless %}>{{ var.title }}{% unless var.available %} (agotado){% endunless %}</option>
+                <option value="{{ var.id }}" data-price="{{ var.price }}" data-cmp="{{ var.compare_at_price | default: 0 }}" data-img="{% if var.featured_image %}{{ var.featured_image | image_url: width: 240 }}{% endif %}" {% unless var.available %}disabled{% endunless %}>{{ var.title }}{% unless var.available %} (agotado){% endunless %}</option>
               {%- endfor -%}
             </select>
           {%- endif -%}
           <button type="button" class="dwu-add">Agregar</button>
         </div>
-        <div class="dwu-pick">Elegí tu talle para agregarlo</div>
+        <div class="dwu-pick">Elegí {{ optnames }} para agregarlo</div>
       </div>
     </div>
   {%- endfor -%}
@@ -206,7 +211,13 @@
       if(!sel.value){c.classList.add('ask');sel.classList.add('bad');sel.focus();return;}
       c.classList.add('on');b.textContent='✓ Agregado';render();
     });
-    sel.addEventListener('change',function(){c.classList.remove('ask');sel.classList.remove('bad');render();});
+    var im=c.querySelector('.dwu-pi');
+    sel.addEventListener('change',function(){
+      c.classList.remove('ask');sel.classList.remove('bad');
+      var o=sel.selectedOptions[0];
+      if(im){var u=(o&&o.dataset.img)||im.dataset.def; if(u&&im.getAttribute('src')!==u)im.src=u;}
+      render();
+    });
   })(cards[i]);}
   function go(){
     var items=[];

@@ -1,0 +1,94 @@
+{%- comment -%}
+  DEWCLOTHES — Botón "Comprar ahora" que agrega al carrito el talle elegido y lleva al upsell.
+  Va como bloque en la información del producto. Lee solo el producto y el talle de la página:
+  no hace falta pasarle ningún ID. Si el talle ya estaba en el carrito, no lo duplica.
+{%- endcomment -%}
+{%- liquid
+  assign s = block.settings
+  assign p = closest.product | default: product
+  assign show = true
+  if p == blank or s.page == blank or s.product == blank
+    assign show = false
+  elsif s.product.id != p.id
+    assign show = false
+  endif
+-%}
+
+{%- if request.design_mode and show == false -%}
+  <div {{ block.shopify_attributes }} style="border:2px dashed #3483fa;border-radius:8px;padding:12px;font:13px Arial,sans-serif;color:#3483fa;text-align:center">
+    Comprar ahora → upsell: elegí el <b>Producto</b> y la <b>Página de upsell</b> en este bloque.
+  </div>
+{%- endif -%}
+
+{%- if show -%}
+<style>
+  #dwc-{{ block.id }}{margin:10px 0;font-family:inherit}
+  #dwc-{{ block.id }} .dwc-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:{{ s.radius }}px;background:{{ s.bg }};color:{{ s.color }};font:inherit;font-size:16px;font-weight:700;letter-spacing:.3px;cursor:pointer;padding:14px 16px;text-transform:{% if s.upper %}uppercase{% else %}none{% endif %}}
+  #dwc-{{ block.id }} .dwc-btn[disabled]{opacity:.65;cursor:wait}
+  #dwc-{{ block.id }} .dwc-err{color:#e23c3c;font-size:13px;margin-top:8px;text-align:center}
+  {%- if s.hide_theme_buy %}
+  .shopify-payment-button{display:none!important}
+  {%- endif %}
+</style>
+<div id="dwc-{{ block.id }}" {{ block.shopify_attributes }}>
+  <button type="button" class="dwc-btn"{% unless p.available %} disabled{% endunless %}>{% if p.available %}{{ s.text }}{% else %}Agotado{% endif %}</button>
+  <div class="dwc-err" hidden></div>
+</div>
+<script>
+(function(){
+  var w=document.getElementById('dwc-{{ block.id }}'); if(!w||w.dataset.ready)return; w.dataset.ready=1;
+  var btn=w.querySelector('.dwc-btn'), err=w.querySelector('.dwc-err');
+  var root=(window.Shopify&&Shopify.routes&&Shopify.routes.root)||'/';
+  var url={{ s.page.url | json }}, def={{ p.selected_or_first_available_variant.id | json }};
+  var V={ {%- for v in p.variants -%}"{{ v.id }}":{{ v.available }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} };
+  var label=btn.textContent;
+  function fail(m){err.textContent=m;err.hidden=false;btn.disabled=false;btn.textContent=label;}
+  function form(){
+    var scopes=[w.closest('.shopify-section'),document];
+    for(var s=0;s<scopes.length;s++){if(!scopes[s])continue;
+      var fs=scopes[s].querySelectorAll('form[action*="/cart/add"]');
+      for(var i=0;i<fs.length;i++){var id=fs[i].querySelector('[name="id"]');if(id&&(id.value===''||V.hasOwnProperty(id.value)))return fs[i];}
+    }
+    return null;
+  }
+  function pick(){
+    var f=form(), q=1, id=null;
+    if(f){var el=f.querySelector('[name="id"]'); id=el?el.value:null; var qe=f.querySelector('[name="quantity"]'); if(qe&&+qe.value>0)q=+qe.value;}
+    if(!id){var u=new URLSearchParams(location.search).get('variant'); if(u&&V.hasOwnProperty(u))id=u;}
+    if(!id&&!f)id=String(def);
+    return {id:id,q:q};
+  }
+  btn.addEventListener('click',function(){
+    err.hidden=true;
+    var c=pick();
+    if(!c.id||!V.hasOwnProperty(c.id))return fail({{ s.pick_text | json }});
+    if(!V[c.id])return fail('Ese talle está agotado. Elegí otro.');
+    btn.disabled=true; btn.textContent='Cargando…';
+    fetch(root+'cart.js',{headers:{'Accept':'application/json'}}).then(function(r){return r.json();}).then(function(cart){
+      for(var i=0;i<cart.items.length;i++){if(String(cart.items[i].variant_id)===c.id){location.href=url;return null;}}
+      return fetch(root+'cart/add.js',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({items:[{id:+c.id,quantity:c.q}]})})
+        .then(function(r){return r.json().then(function(j){if(!r.ok)throw j;location.href=url;});});
+    }).catch(function(e){fail((e&&e.description)||'No pudimos agregar el producto. Probá de nuevo.');});
+  });
+})();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Comprar ahora → upsell",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Producto (obligatorio)", "info": "El botón solo aparece en este producto." },
+    { "type": "page", "id": "page", "label": "Página de upsell (obligatorio)", "info": "La página con la plantilla del upsell." },
+    { "type": "text", "id": "text", "label": "Texto del botón", "default": "Comprar ahora" },
+    { "type": "text", "id": "pick_text", "label": "Aviso si no eligieron talle", "default": "Elegí tu talle para continuar" },
+    { "type": "checkbox", "id": "hide_theme_buy", "label": "Ocultar el botón de pago rápido del tema", "default": true, "info": "Así no hay dos botones de comprar." },
+    { "type": "header", "content": "Estilo" },
+    { "type": "color", "id": "bg", "label": "Fondo", "default": "#3483fa" },
+    { "type": "color", "id": "color", "label": "Texto", "default": "#ffffff" },
+    { "type": "range", "id": "radius", "label": "Bordes redondeados", "min": 0, "max": 30, "step": 1, "unit": "px", "default": 6 },
+    { "type": "checkbox", "id": "upper", "label": "Texto en mayúsculas", "default": false }
+  ],
+  "presets": [ { "name": "Comprar ahora → upsell" } ]
+}
+{% endschema %}

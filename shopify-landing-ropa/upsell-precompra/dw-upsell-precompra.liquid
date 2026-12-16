@@ -1,0 +1,282 @@
+{%- comment -%}
+  DEWCLOTHES — Upsell precompra (página entre "Comprar" y el checkout)
+  ---------------------------------------------------------------------------
+  - Va en una plantilla de página (ej: page.upsell). Arriba muestra lo que ya está en el carrito.
+  - Abajo, hasta 5 productos complementarios que elegís en el editor (bloques "Producto").
+  - Es opcional: el cliente agrega lo que quiere (el total se actualiza solo) o sigue directo a pagar.
+  - El descuento que se muestra es visual. Para que el checkout lo cobre igual, creá en Shopify un
+    código con ese % para estos productos y ponelo en "Código de descuento": se aplica solo, el
+    cliente no escribe nada.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign uid = section.id
+  assign dpct = 100 | minus: s.discount
+  assign cq = s.installments | default: 3
+  if cq < 1
+    assign cq = 1
+  endif
+  assign base = cart.total_price
+  assign base_count = cart.item_count
+-%}
+
+<style>
+  #dwu-{{ uid }}{--a:{{ s.accent }};--g:#00a650;--o:#ff7733;--t:rgba(0,0,0,.9);--m:rgba(0,0,0,.55);--l:#e6e6e6;
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--t);background:{{ s.bg }};padding:16px 12px 110px}
+  #dwu-{{ uid }} *{box-sizing:border-box}
+  #dwu-{{ uid }} .dwu-wrap{max-width:560px;margin:0 auto}
+  #dwu-{{ uid }} .dwu-card{background:#fff;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.08);padding:16px;margin-bottom:14px}
+  #dwu-{{ uid }} .dwu-steps{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;color:var(--m);margin:0 0 14px}
+  #dwu-{{ uid }} .dwu-steps b{color:var(--t)}
+  #dwu-{{ uid }} .dwu-steps .ok{color:var(--g);font-weight:600}
+  #dwu-{{ uid }} .dwu-done{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;color:var(--g)}
+  #dwu-{{ uid }} .dwu-chk{flex:0 0 28px;height:28px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+  #dwu-{{ uid }} .dwu-items{margin-top:12px;border-top:1px solid var(--l)}
+  #dwu-{{ uid }} .dwu-it{display:flex;align-items:center;gap:12px;padding:10px 0 0}
+  #dwu-{{ uid }} .dwu-it img{width:52px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--l);display:block}
+  #dwu-{{ uid }} .dwu-it-t{flex:1;min-width:0;font-size:14px;line-height:1.3}
+  #dwu-{{ uid }} .dwu-it-t small{display:block;color:var(--m);font-size:12px}
+  #dwu-{{ uid }} .dwu-it-p{font-size:15px;font-weight:600;white-space:nowrap}
+  #dwu-{{ uid }} .dwu-skip{display:block;text-align:center;font-size:13px;color:var(--a);text-decoration:none;margin:12px 0 0;font-weight:600}
+  #dwu-{{ uid }} .dwu-offer{margin:4px 2px 12px}
+  #dwu-{{ uid }} .dwu-pill{display:inline-flex;align-items:center;gap:6px;background:#fff1e8;color:var(--o);font-size:12px;font-weight:700;border-radius:999px;padding:5px 10px;letter-spacing:.2px}
+  #dwu-{{ uid }} .dwu-offer h2{font-size:20px;line-height:1.25;margin:10px 0 4px;font-weight:700}
+  #dwu-{{ uid }} .dwu-offer p{font-size:14px;color:var(--m);margin:0}
+  #dwu-{{ uid }} .dwu-p{position:relative;display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.08);padding:14px 12px;margin-bottom:12px;border:1.5px solid transparent;transition:border-color .15s}
+  #dwu-{{ uid }} .dwu-p.on{border-color:var(--g)}
+  #dwu-{{ uid }} .dwu-p-img{flex:0 0 92px;height:92px;border-radius:8px;overflow:hidden;background:#fafafa;border:1px solid var(--l)}
+  #dwu-{{ uid }} .dwu-p-img img{width:100%;height:100%;object-fit:cover;display:block}
+  #dwu-{{ uid }} .dwu-p-b{flex:1;min-width:0}
+  #dwu-{{ uid }} .dwu-tag{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#fff;background:var(--a);border-radius:3px;padding:2px 6px;margin-bottom:4px}
+  #dwu-{{ uid }} .dwu-p-t{font-size:14px;line-height:1.3;margin:0;font-weight:400;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #dwu-{{ uid }} .dwu-old{font-size:12px;color:var(--m);text-decoration:line-through;margin-top:6px}
+  #dwu-{{ uid }} .dwu-now{display:flex;align-items:baseline;gap:6px;font-size:20px;font-weight:600;line-height:1.1}
+  #dwu-{{ uid }} .dwu-now span{font-size:13px;color:var(--g);font-weight:600}
+  #dwu-{{ uid }} .dwu-row{display:flex;gap:8px;margin-top:10px}
+  #dwu-{{ uid }} .dwu-row select{flex:1;min-width:0;height:38px;border:1px solid #cfcfcf;border-radius:6px;font-size:14px;padding:0 8px;background:#fff;color:var(--t)}
+  #dwu-{{ uid }} .dwu-add{flex:1;height:38px;border:1.5px solid var(--a);color:var(--a);background:#fff;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;padding:0 12px}
+  #dwu-{{ uid }} .dwu-p.on .dwu-add{background:var(--g);border-color:var(--g);color:#fff}
+  #dwu-{{ uid }} .dwu-note{text-align:center;font-size:13px;color:var(--m);margin:2px 0 14px}
+  #dwu-{{ uid }} .dwu-sum h3{font-size:17px;margin:0 0 12px;font-weight:600}
+  #dwu-{{ uid }} .dwu-line{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:5px 0}
+  #dwu-{{ uid }} .dwu-line span:first-child{color:var(--m);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #dwu-{{ uid }} .dwu-line.g span{color:var(--g)!important}
+  #dwu-{{ uid }} .dwu-tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--l);margin-top:8px;padding-top:12px}
+  #dwu-{{ uid }} .dwu-tot span{font-size:16px;font-weight:600}
+  #dwu-{{ uid }} .dwu-tot b{font-size:26px;font-weight:700}
+  #dwu-{{ uid }} .dwu-cuo{text-align:right;font-size:14px;color:var(--g);font-weight:600;margin-top:2px}
+  #dwu-{{ uid }} .dwu-go{display:block;width:100%;border:0;border-radius:6px;background:var(--a);color:#fff;font-size:16px;font-weight:600;padding:16px;margin-top:16px;cursor:pointer;font-family:inherit}
+  #dwu-{{ uid }} .dwu-go[disabled]{opacity:.6;cursor:wait}
+  #dwu-{{ uid }} .dwu-trust{text-align:center;font-size:12px;color:var(--m);margin-top:12px}
+  #dwu-{{ uid }} .dwu-err{display:none;color:#e23c3c;font-size:13px;margin-top:8px;text-align:center}
+  #dwu-{{ uid }} .dwu-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;box-shadow:0 -2px 10px rgba(0,0,0,.12);padding:10px 14px calc(10px + env(safe-area-inset-bottom));transition:transform .2s}
+  #dwu-{{ uid }} .dwu-bar.hide{transform:translateY(110%)}
+  #dwu-{{ uid }} .dwu-bar-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  #dwu-{{ uid }} .dwu-bar-t{flex:1;min-width:0;line-height:1.2}
+  #dwu-{{ uid }} .dwu-bar-t small{display:block;font-size:12px;color:var(--m)}
+  #dwu-{{ uid }} .dwu-bar-t b{font-size:20px}
+  #dwu-{{ uid }} .dwu-bar .dwu-go{width:auto;margin:0;padding:13px 18px;font-size:15px}
+</style>
+
+<div id="dwu-{{ uid }}" class="dwu" data-base="{{ base }}" data-d="{{ s.discount }}" data-cq="{{ cq }}" data-code="{{ s.discount_code | escape }}">
+<div class="dwu-wrap">
+
+  <div class="dwu-steps"><span class="ok">✓ Carrito</span>›<b>Extras</b>›<span>Pago</span></div>
+
+  {%- if base_count > 0 or request.design_mode -%}
+  <div class="dwu-card">
+    <div class="dwu-done"><span class="dwu-chk">✓</span>{{ s.added_title }}</div>
+    <div class="dwu-items">
+      {%- if base_count > 0 -%}
+        {%- for item in cart.items -%}
+          <div class="dwu-it">
+            {%- if item.image -%}{{ item.image | image_url: width: 120 | image_tag: alt: item.product.title, loading: 'lazy' }}{%- endif -%}
+            <div class="dwu-it-t">{{ item.product.title }}<small>{% unless item.product.has_only_default_variant %}{{ item.variant.title }} · {% endunless %}Cantidad: {{ item.quantity }}</small></div>
+            <div class="dwu-it-p">{{ item.final_line_price | money_without_trailing_zeros }}</div>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <div class="dwu-it"><div class="dwu-it-t">Acá aparece lo que el cliente agregó al carrito.<small>Vista del editor</small></div></div>
+      {%- endif -%}
+    </div>
+    <a class="dwu-skip" href="/checkout" data-skip>{{ s.skip_text }} →</a>
+  </div>
+  {%- endif -%}
+
+  <div class="dwu-offer">
+    <span class="dwu-pill">🔥 {{ s.pill_text }}{% if s.show_timer %} · <span class="dwu-timer">--:--:--</span>{% endif %}</span>
+    <h2>{{ s.heading }}</h2>
+    <p>{{ s.subheading }}</p>
+  </div>
+
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign p = block.settings.product
+      if p == blank or p.available == false
+        continue
+      endif
+      assign v = p.selected_or_first_available_variant
+      assign newp = v.price | times: dpct | divided_by: 100
+    -%}
+    <div class="dwu-p" {{ block.shopify_attributes }}>
+      <div class="dwu-p-img">{%- if p.featured_image -%}{{ p.featured_image | image_url: width: 240 | image_tag: alt: p.title, loading: 'lazy' }}{%- endif -%}</div>
+      <div class="dwu-p-b">
+        {%- if block.settings.tag != blank -%}<span class="dwu-tag">{{ block.settings.tag }}</span>{%- endif -%}
+        <p class="dwu-p-t">{{ p.title }}</p>
+        {%- if s.discount > 0 -%}<div class="dwu-old">{{ v.price | money_without_trailing_zeros }}</div>{%- endif -%}
+        <div class="dwu-now"><b class="dwu-np">{{ newp | money_without_trailing_zeros }}</b>{% if s.discount > 0 %}<span>{{ s.discount }}% OFF</span>{% endif %}</div>
+        <div class="dwu-row">
+          <select class="dwu-v" aria-label="Talle / variante"{% if p.has_only_default_variant %} hidden{% endif %}>
+            {%- for var in p.variants -%}
+              <option value="{{ var.id }}" data-price="{{ var.price }}" {% unless var.available %}disabled{% endunless %} {% if var.id == v.id %}selected{% endif %}>{{ var.title }}{% unless var.available %} (agotado){% endunless %}</option>
+            {%- endfor -%}
+          </select>
+          <button type="button" class="dwu-add" data-name="{{ p.title | escape }}">Agregar</button>
+        </div>
+      </div>
+    </div>
+  {%- else -%}
+    {%- if request.design_mode -%}<div class="dwu-card" style="text-align:center;color:#3483fa">Agregá bloques "Producto" y elegí hasta 5 productos.</div>{%- endif -%}
+  {%- endfor -%}
+
+  <p class="dwu-note">{{ s.optional_text }}</p>
+
+  <div class="dwu-card dwu-sum">
+    <h3>Resumen de compra</h3>
+    <div class="dwu-line"><span>Tu carrito ({{ base_count }} {% if base_count == 1 %}producto{% else %}productos{% endif %})</span><span>{{ base | money_without_trailing_zeros }}</span></div>
+    <div class="dwu-extras"></div>
+    <div class="dwu-line g dwu-dl" style="display:none"><span>Descuento exclusivo ({{ s.discount }}%)</span><span class="dwu-dv"></span></div>
+    {%- if s.shipping_label != blank -%}<div class="dwu-line"><span>Envío</span><span style="color:var(--g);font-weight:600">{{ s.shipping_label }}</span></div>{%- endif -%}
+    <div class="dwu-tot"><span>Total</span><b class="dwu-tv">{{ base | money_without_trailing_zeros }}</b></div>
+    {%- if s.show_installments -%}<div class="dwu-cuo">{{ cq }} {{ s.installments_text }} de <span class="dwu-cv">{{ base | divided_by: cq | money_without_trailing_zeros }}</span></div>{%- endif -%}
+    <button type="button" class="dwu-go dwu-main">{{ s.button_text }}</button>
+    <div class="dwu-err">No pudimos agregar los productos. Probá de nuevo.</div>
+    {%- if s.trust_text != blank -%}<div class="dwu-trust">{{ s.trust_text }}</div>{%- endif -%}
+  </div>
+</div>
+
+  <div class="dwu-bar">
+    <div class="dwu-bar-in">
+      <div class="dwu-bar-t"><small>Total</small><b class="dwu-tv">{{ base | money_without_trailing_zeros }}</b></div>
+      <button type="button" class="dwu-go">{{ s.bar_button_text }}</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var box=document.getElementById('dwu-{{ uid }}'); if(!box||box.dataset.ready)return; box.dataset.ready=1;
+  var FMT={{ shop.money_format | json }}, base=+box.dataset.base, d=+box.dataset.d, cq=+box.dataset.cq, code=box.dataset.code;
+  var root=(window.Shopify&&Shopify.routes&&Shopify.routes.root)||'/';
+  function fm(c){
+    var m=FMT.match(/\{\{\s*(\w+)\s*\}\}/); if(!m)return '$'+Math.round(c/100);
+    function f(p,t,s){var n=(c/100).toFixed(p).split('.');var r=n[0].replace(/\B(?=(\d{3})+(?!\d))/g,t);return (n[1]&&n[1]!=='00')?r+s+n[1]:r;}
+    var k=m[1],v;
+    if(k==='amount_no_decimals')v=f(0,',','.');else if(k==='amount_with_comma_separator')v=f(2,'.',',');
+    else if(k==='amount_no_decimals_with_comma_separator')v=f(0,'.',',');else if(k==='amount_with_apostrophe_separator')v=f(2,"'",'.');
+    else if(k==='amount_no_decimals_with_space_separator')v=f(0,' ',',');else if(k==='amount_with_space_separator')v=f(2,' ',',');
+    else v=f(2,',','.');
+    return FMT.replace(m[0],v).replace(/<[^>]*>/g,'');
+  }
+  function disc(p){return Math.floor(p*(100-d)/100);}
+  var cards=box.querySelectorAll('.dwu-p'), ex=box.querySelector('.dwu-extras'), dl=box.querySelector('.dwu-dl'), dv=box.querySelector('.dwu-dv');
+  var tvs=box.querySelectorAll('.dwu-tv'), cv=box.querySelector('.dwu-cv'), gos=box.querySelectorAll('.dwu-go'), err=box.querySelector('.dwu-err');
+  function price(c){var o=c.querySelector('.dwu-v').selectedOptions[0];return +o.dataset.price;}
+  function render(){
+    var tot=base, save=0, html='', n=0;
+    for(var i=0;i<cards.length;i++){var c=cards[i],p=price(c);
+      c.querySelector('.dwu-np').textContent=fm(disc(p)); var old=c.querySelector('.dwu-old'); if(old)old.textContent=fm(p);
+      if(c.classList.contains('on')){n++;tot+=disc(p);save+=p-disc(p);
+        var nm=c.querySelector('.dwu-add').dataset.name, sel=c.querySelector('.dwu-v'), vt=sel.hidden?'':' ('+sel.selectedOptions[0].text+')';
+        html+='<div class="dwu-line"><span>+ '+nm.replace(/</g,'&lt;')+vt.replace(/</g,'&lt;')+'</span><span>'+fm(p)+'</span></div>';}
+    }
+    ex.innerHTML=html; dl.style.display=save>0?'':'none'; dv.textContent='−'+fm(save);
+    for(var j=0;j<tvs.length;j++)tvs[j].textContent=fm(tot);
+    if(cv)cv.textContent=fm(Math.floor(tot/cq));
+    for(var k=0;k<gos.length;k++)gos[k].textContent=n?gos[k].dataset.on:gos[k].dataset.off;
+  }
+  for(var k=0;k<gos.length;k++){gos[k].dataset.off=gos[k].textContent;gos[k].dataset.on=n0(gos[k]);}
+  function n0(b){return b.classList.contains('dwu-main')?{{ s.button_text_added | json }}:{{ s.bar_button_text | json }};}
+  for(var i=0;i<cards.length;i++){(function(c){
+    var b=c.querySelector('.dwu-add');
+    b.addEventListener('click',function(){c.classList.toggle('on');b.textContent=c.classList.contains('on')?'✓ Agregado':'Agregar';render();});
+    c.querySelector('.dwu-v').addEventListener('change',render);
+  })(cards[i]);}
+  function go(){
+    var items=[];
+    for(var i=0;i<cards.length;i++){if(cards[i].classList.contains('on'))items.push({id:+cards[i].querySelector('.dwu-v').value,quantity:1});}
+    var dest=root+'checkout';
+    if(!items.length){location.href=dest;return;}
+    for(var k=0;k<gos.length;k++)gos[k].disabled=true; err.style.display='none';
+    fetch(root+'cart/add.js',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({items:items})})
+      .then(function(r){if(!r.ok)throw r;return r.json();})
+      .then(function(){location.href=code?root+'discount/'+encodeURIComponent(code)+'?redirect='+encodeURIComponent(dest):dest;})
+      .catch(function(){for(var k=0;k<gos.length;k++)gos[k].disabled=false;err.style.display='block';});
+  }
+  for(var k=0;k<gos.length;k++)gos[k].addEventListener('click',go);
+  var sk=box.querySelector('[data-skip]'); if(sk)sk.href=root+'checkout';
+  var bar=box.querySelector('.dwu-bar'), main=box.querySelector('.dwu-main');
+  if(window.IntersectionObserver){new IntersectionObserver(function(e){bar.classList.toggle('hide',e[0].isIntersecting);}).observe(main);}
+  var tm=box.querySelector('.dwu-timer');
+  if(tm){var tick=function(){var l=Date.now()-3*3600000,r=86400000-(l%86400000),h=Math.floor(r/3600000),mi=Math.floor(r/60000)%60,se=Math.floor(r/1000)%60;
+    tm.textContent=(h<10?'0':'')+h+':'+(mi<10?'0':'')+mi+':'+(se<10?'0':'')+se;};tick();setInterval(tick,1000);}
+  render();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Upsell precompra",
+  "tag": "section",
+  "enabled_on": { "templates": ["page"] },
+  "max_blocks": 5,
+  "settings": [
+    { "type": "header", "content": "Producto ya agregado" },
+    { "type": "text", "id": "added_title", "label": "Título", "default": "¡Listo! Tu conjunto ya está en el carrito" },
+    { "type": "text", "id": "skip_text", "label": "Link para ir directo a pagar", "default": "No gracias, ir a pagar" },
+    { "type": "header", "content": "Oferta" },
+    { "type": "text", "id": "pill_text", "label": "Etiqueta", "default": "Solo por hoy" },
+    { "type": "checkbox", "id": "show_timer", "label": "Mostrar cuenta regresiva (hasta medianoche)", "default": true },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Completá tu look con descuento exclusivo" },
+    { "type": "text", "id": "subheading", "label": "Subtítulo", "default": "Precio especial por llevar tu conjunto. Es opcional: agregá lo que quieras." },
+    { "type": "range", "id": "discount", "label": "Descuento en estos productos", "min": 0, "max": 70, "step": 1, "unit": "%", "default": 20 },
+    { "type": "text", "id": "discount_code", "label": "Código de descuento (se aplica solo)", "info": "Creá en Shopify un código con el mismo % para estos productos. El cliente no tiene que escribirlo." },
+    { "type": "text", "id": "optional_text", "label": "Texto debajo de los productos", "default": "Si no querés nada más, seguí directo a pagar 👇" },
+    { "type": "header", "content": "Resumen y pago" },
+    { "type": "text", "id": "shipping_label", "label": "Envío", "default": "Gratis", "info": "Vacío = no se muestra." },
+    { "type": "checkbox", "id": "show_installments", "label": "Mostrar cuotas", "default": true },
+    { "type": "range", "id": "installments", "label": "Cantidad de cuotas", "min": 1, "max": 12, "step": 1, "default": 3 },
+    { "type": "text", "id": "installments_text", "label": "Texto de cuotas", "default": "cuotas sin interés" },
+    { "type": "text", "id": "button_text", "label": "Botón (sin extras)", "default": "Continuar al pago" },
+    { "type": "text", "id": "button_text_added", "label": "Botón (con extras)", "default": "Agregar y continuar al pago" },
+    { "type": "text", "id": "bar_button_text", "label": "Botón de la barra fija", "default": "Continuar" },
+    { "type": "text", "id": "trust_text", "label": "Texto de confianza", "default": "🛡️ Compra segura · Pago protegido" },
+    { "type": "header", "content": "Colores" },
+    { "type": "color", "id": "accent", "label": "Botones", "default": "#3483fa" },
+    { "type": "color", "id": "bg", "label": "Fondo", "default": "#f5f5f5" }
+  ],
+  "blocks": [
+    {
+      "type": "producto",
+      "name": "Producto",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Producto" },
+        { "type": "text", "id": "tag", "label": "Etiqueta (opcional)", "info": "Ej: Combina perfecto, Más vendido" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Upsell precompra",
+      "blocks": [
+        { "type": "producto", "settings": { "tag": "Combina perfecto" } },
+        { "type": "producto" },
+        { "type": "producto" },
+        { "type": "producto" },
+        { "type": "producto" }
+      ]
+    }
+  ]
+}
+{% endschema %}

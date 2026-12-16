@@ -6,6 +6,77 @@
   - Sin códigos ni descuentos: se cobra el precio normal de cada producto.
 {%- endcomment -%}
 
+{%- if template.name == 'product' -%}
+{%- comment -%} ===== MODO PÁGINA DE PRODUCTO: botón "Comprar ahora" ===== {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign p = product
+  assign show = true
+  if p == blank or s.buy_page == blank or s.buy_product == blank
+    assign show = false
+  elsif s.buy_product.id != p.id
+    assign show = false
+  endif
+-%}
+{%- if request.design_mode and show == false -%}
+  <div style="border:2px dashed #3483fa;border-radius:8px;padding:12px;margin:12px;font:14px Arial,sans-serif;color:#3483fa;text-align:center">
+    Botón Comprar ahora: elegí el <b>Producto</b> y la <b>Página de upsell</b> en esta sección.
+  </div>
+{%- endif -%}
+{%- if show -%}
+<style>
+  #dwc-{{ section.id }}{margin:10px 0;font-family:inherit}
+  #dwc-{{ section.id }} .dwc-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:6px;background:{{ s.buy_bg }};color:{{ s.buy_color }};font:inherit;font-size:16px;font-weight:700;letter-spacing:.3px;cursor:pointer;padding:14px 16px}
+  #dwc-{{ section.id }} .dwc-btn[disabled]{opacity:.65;cursor:wait}
+  #dwc-{{ section.id }} .dwc-err{color:#e23c3c;font-size:13px;margin-top:8px;text-align:center}
+  {%- if s.hide_theme_buy %}
+  .shopify-payment-button{display:none!important}
+  {%- endif %}
+</style>
+<div id="dwc-{{ section.id }}">
+  <button type="button" class="dwc-btn"{% unless p.available %} disabled{% endunless %}>{% if p.available %}{{ s.buy_text }}{% else %}Agotado{% endif %}</button>
+  <div class="dwc-err" hidden></div>
+</div>
+<script>
+(function(){
+  var w=document.getElementById('dwc-{{ section.id }}'); if(!w||w.dataset.ready)return; w.dataset.ready=1;
+  var btn=w.querySelector('.dwc-btn'), err=w.querySelector('.dwc-err');
+  var root=(window.Shopify&&Shopify.routes&&Shopify.routes.root)||'/';
+  var url={{ s.buy_page.url | json }}, def={{ p.selected_or_first_available_variant.id | json }};
+  var V={ {%- for v in p.variants -%}"{{ v.id }}":{{ v.available }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} };
+  var label=btn.textContent;
+  function fail(m){err.textContent=m;err.hidden=false;btn.disabled=false;btn.textContent=label;}
+  function form(){
+    var fs=document.querySelectorAll('form[action*="/cart/add"]');
+    for(var i=0;i<fs.length;i++){if(w.contains(fs[i]))continue;var id=fs[i].querySelector('[name="id"]');if(id&&(id.value===''||V.hasOwnProperty(id.value)))return fs[i];}
+    return null;
+  }
+  var f0=form();
+  if(f0){var anchor=f0.closest('product-form-component')||f0; anchor.parentNode.insertBefore(w,anchor.nextSibling);}
+  function pick(){
+    var f=form(), q=1, id=null;
+    if(f){var el=f.querySelector('[name="id"]'); id=el?el.value:null; var qe=f.querySelector('[name="quantity"]'); if(qe&&+qe.value>0)q=+qe.value;}
+    if(!id){var u=new URLSearchParams(location.search).get('variant'); if(u&&V.hasOwnProperty(u))id=u;}
+    if(!id&&!f)id=String(def);
+    return {id:id,q:q};
+  }
+  btn.addEventListener('click',function(){
+    err.hidden=true;
+    var c=pick();
+    if(!c.id||!V.hasOwnProperty(c.id))return fail('Elegí tu talle para continuar');
+    if(!V[c.id])return fail('Ese talle está agotado. Elegí otro.');
+    btn.disabled=true; btn.textContent='Cargando…';
+    fetch(root+'cart.js',{headers:{'Accept':'application/json'}}).then(function(r){return r.json();}).then(function(cart){
+      for(var i=0;i<cart.items.length;i++){if(String(cart.items[i].variant_id)===c.id){location.href=url;return null;}}
+      return fetch(root+'cart/add.js',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({items:[{id:+c.id,quantity:c.q}]})})
+        .then(function(r){return r.json().then(function(j){if(!r.ok)throw j;location.href=url;});});
+    }).catch(function(e){fail((e&&e.description)||'No pudimos agregar el producto. Probá de nuevo.');});
+  });
+})();
+</script>
+{%- endif -%}
+{%- else -%}
+{%- comment -%} ===== MODO PÁGINA DE UPSELL ===== {%- endcomment -%}
 {%- liquid
   assign s = section.settings
   assign uid = section.id
@@ -238,10 +309,21 @@
 })();
 </script>
 
+{%- endif -%}
+
 {% schema %}
 {
-  "name": "Upsell precompra",
+  "name": "Upsell DEWCLOTHES",
   "settings": [
+    { "type": "header", "content": "Página de producto: botón Comprar ahora" },
+    { "type": "paragraph", "content": "Solo se usa cuando ponés esta sección en la plantilla de producto." },
+    { "type": "product", "id": "buy_product", "label": "Producto" },
+    { "type": "page", "id": "buy_page", "label": "Página de upsell" },
+    { "type": "text", "id": "buy_text", "label": "Texto del botón", "default": "Comprar ahora" },
+    { "type": "checkbox", "id": "hide_theme_buy", "label": "Ocultar el botón de pago rápido del tema", "default": true },
+    { "type": "color", "id": "buy_bg", "label": "Color del botón", "default": "#3483fa" },
+    { "type": "color", "id": "buy_color", "label": "Color del texto del botón", "default": "#ffffff" },
+    { "type": "header", "content": "Página de upsell: productos" },
     { "type": "product_list", "id": "products", "label": "Productos", "limit": 5, "info": "Elegí hasta 5 productos para ofrecer." },
     { "type": "header", "content": "Textos" },
     { "type": "text", "id": "added_title", "label": "Título del carrito", "default": "¡Listo! Tu conjunto ya está en el carrito" },
@@ -271,6 +353,6 @@
       ]
     }
   ],
-  "presets": [ { "name": "Upsell precompra" } ]
+  "presets": [ { "name": "Upsell DEWCLOTHES" } ]
 }
 {% endschema %}

@@ -1,7 +1,8 @@
 {%- comment -%}
   DEWCLOTHES — Packs x1 / x2 / x3 con descuento (mini upsell estilo marketplace)
   ---------------------------------------------------------------------------
-  - Elegís el producto en la configuración del bloque: SOLO se muestra en ese producto.
+  - Elegís el producto en la configuración: SOLO se muestra en ese producto (lee su ID).
+  - Debajo de los packs muestra el total y las cuotas, y se actualiza solo al cambiar de pack.
   - El precio con descuento que se ve acá es informativo. El descuento real lo aplica
     Shopify en el checkout: creá un descuento por cantidad (ver instructivo) o cargá
     un código para el pack de 2 y otro para el de 3.
@@ -11,15 +12,25 @@
   assign s = block.settings
   assign uid = block.id
   assign current = closest.product | default: product
-  assign p = s.product | default: current
+  assign p = s.product
 
+  comment
+    Solo se muestra en el producto elegido en la configuración.
+    Si no elegiste producto, no aparece en ninguna parte de la tienda.
+  endcomment
   assign show = true
   if p == blank
     assign show = false
-  elsif s.product != blank and current != blank and current.id != s.product.id
+  elsif current != blank and current.id != p.id
     assign show = false
   endif
 -%}
+
+{%- if p == blank and request.design_mode -%}
+  <div style="border:2px dashed #3483fa;border-radius:8px;padding:14px;margin:14px 0;font-family:Arial,sans-serif;font-size:14px;color:#3483fa;text-align:center">
+    Packs con descuento: elegí el <b>Producto</b> en la configuración de este bloque. Solo se va a mostrar en ese producto.
+  </div>
+{%- endif -%}
 
 {%- if show -%}
 {%- liquid
@@ -50,6 +61,10 @@
   assign off3 = r3 | minus: t3 | times: 100 | divided_by: r3
   assign sv2 = r2 | minus: t2
   assign sv3 = r3 | minus: t3
+  assign cq = s.installments | default: 3
+  if cq < 1
+    assign cq = 1
+  endif
   assign multi = false
   if p.has_only_default_variant == false and s.show_sizes
     assign multi = true
@@ -86,6 +101,12 @@
   #dwp-{{ uid }} .dwp-opt.on .dwp-sizes{display:flex}
   #dwp-{{ uid }} .dwp-sizes label{flex:1 1 30%;font-size:11px;color:var(--m);cursor:pointer}
   #dwp-{{ uid }} .dwp-sizes select{display:block;width:100%;margin-top:3px;padding:8px 6px;border:1px solid #cfcfcf;border-radius:6px;font-size:14px;background:#fff;color:var(--t)}
+  #dwp-{{ uid }} .dwp-sum{margin-top:14px;padding:12px 14px;border-radius:8px;background:#f5f5f5}
+  #dwp-{{ uid }} .dwp-sum-row{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+  #dwp-{{ uid }} .dwp-sum-tot{font-size:24px;font-weight:600}
+  #dwp-{{ uid }} .dwp-cuo{font-size:14px;margin-top:4px;color:var(--t)}
+  #dwp-{{ uid }} .dwp-cuo b{color:var(--g);font-weight:600}
+  #dwp-{{ uid }} .dwp-sum-save{font-size:13px;color:var(--g);font-weight:600;margin-top:2px}
   #dwp-{{ uid }} .dwp-ship{display:flex;align-items:center;gap:6px;color:var(--g);font-weight:600;font-size:14px;margin-top:14px}
   #dwp-{{ uid }} .dwp-btn{display:block;width:100%;border:0;border-radius:6px;background:var(--a);color:#fff;font-size:16px;font-weight:600;padding:15px;margin-top:12px;cursor:pointer;font-family:inherit}
   #dwp-{{ uid }} .dwp-btn[disabled]{opacity:.6;cursor:wait}
@@ -132,8 +153,14 @@
           assign save = sv3
       endcase
       assign def = s.default_tier | plus: 0
+      assign cuota = tot | divided_by: cq
+      if n == def
+        assign sel_tot = tot
+        assign sel_cuota = cuota
+        assign sel_save = old | minus: tot
+      endif
     -%}
-    <div class="dwp-opt{% if n == def %} on{% endif %}" data-n="{{ n }}" role="radio">
+    <div class="dwp-opt{% if n == def %} on{% endif %}" data-n="{{ n }}" role="radio" data-tot="{{ tot | money_without_trailing_zeros | escape }}" data-cuota="{{ cuota | money_without_trailing_zeros | escape }}" data-save="{% if old > tot %}{{ old | minus: tot | money_without_trailing_zeros | escape }}{% endif %}">
       <input type="radio" name="dwp-{{ uid }}" value="{{ n }}" {% if n == def %}checked{% endif %}>
       {%- if badge != blank -%}<span class="dwp-badge{% if n == 3 %} alt{% endif %}">{{ badge }}</span>{%- endif -%}
       <div class="dwp-row">
@@ -170,6 +197,14 @@
     </div>
   {%- endfor -%}
 
+  <div class="dwp-sum" aria-live="polite">
+    <div class="dwp-sum-row"><span>Total</span><b class="dwp-sum-tot">{{ sel_tot | money_without_trailing_zeros }}</b></div>
+    {%- if s.show_installments -%}
+      <div class="dwp-cuo">💳 <b>{{ cq }} {{ s.installments_text }}</b> de <b class="dwp-sum-c">{{ sel_cuota | money_without_trailing_zeros }}</b></div>
+    {%- endif -%}
+    <div class="dwp-sum-save"{% if sel_save <= 0 %} style="display:none"{% endif %}>Ahorrás <span>{{ sel_save | money_without_trailing_zeros }}</span></div>
+  </div>
+
   {%- if s.shipping_text != blank -%}<div class="dwp-ship">🚚 {{ s.shipping_text }}</div>{%- endif -%}
   <button type="button" class="dwp-btn" data-variant="{{ v.id }}" {% unless p.available %}disabled{% endunless %}>
     {%- if p.available -%}{{ s.button_text }}{%- else -%}Agotado{%- endif -%}
@@ -183,12 +218,19 @@
   var box=document.getElementById('dwp-{{ uid }}'); if(!box||box.dataset.ready) return; box.dataset.ready=1;
   var opts=box.querySelectorAll('.dwp-opt'), btn=box.querySelector('.dwp-btn'), err=box.querySelector('.dwp-err');
   var root=(window.Shopify&&Shopify.routes&&Shopify.routes.root)||'/';
+  var tEl=box.querySelector('.dwp-sum-tot'), cEl=box.querySelector('.dwp-sum-c'), sEl=box.querySelector('.dwp-sum-save');
+  function upd(o){
+    if(tEl)tEl.textContent=o.dataset.tot;
+    if(cEl)cEl.textContent=o.dataset.cuota;
+    if(sEl){if(o.dataset.save){sEl.style.display='';sEl.querySelector('span').textContent=o.dataset.save;}else{sEl.style.display='none';}}
+  }
   function cur(){for(var i=0;i<opts.length;i++){if(opts[i].querySelector('input').checked)return opts[i];}return opts[0];}
   for(var i=0;i<opts.length;i++){
     opts[i].addEventListener('click',function(e){
       if(e.target.closest('select'))return;
       for(var j=0;j<opts.length;j++){opts[j].classList.remove('on');opts[j].querySelector('input').checked=false;}
       this.classList.add('on');this.querySelector('input').checked=true;
+      upd(this);
     });
   }
   btn.addEventListener('click',function(){
@@ -215,7 +257,7 @@
   "name": "Packs con descuento",
   "settings": [
     { "type": "header", "content": "Producto" },
-    { "type": "product", "id": "product", "label": "Producto", "info": "El bloque solo se muestra en la página de este producto." },
+    { "type": "product", "id": "product", "label": "Producto (obligatorio)", "info": "El bloque solo aparece en este producto. Si lo dejás vacío no aparece en ningún lado." },
     { "type": "image_picker", "id": "image", "label": "Foto de las opciones", "info": "Si no elegís, usa la foto principal del producto." },
     { "type": "header", "content": "Textos" },
     { "type": "text", "id": "heading", "label": "Título", "default": "Llevá más y ahorrá" },
@@ -235,6 +277,10 @@
     { "type": "range", "id": "discount_3", "label": "Descuento extra", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 15 },
     { "type": "text", "id": "badge_3", "label": "Etiqueta", "default": "Mejor precio" },
     { "type": "text", "id": "code_3", "label": "Código de descuento (opcional)" },
+    { "type": "header", "content": "Precio y cuotas" },
+    { "type": "checkbox", "id": "show_installments", "label": "Mostrar cuotas sin interés", "default": true },
+    { "type": "range", "id": "installments", "label": "Cantidad de cuotas", "min": 1, "max": 12, "step": 1, "default": 3 },
+    { "type": "text", "id": "installments_text", "label": "Texto de las cuotas", "default": "cuotas sin interés" },
     { "type": "header", "content": "Compra" },
     { "type": "select", "id": "default_tier", "label": "Pack marcado al entrar", "options": [ { "value": "1", "label": "x1" }, { "value": "2", "label": "x2" }, { "value": "3", "label": "x3" } ], "default": "2" },
     { "type": "checkbox", "id": "show_sizes", "label": "Elegir talle de cada conjunto", "default": true },

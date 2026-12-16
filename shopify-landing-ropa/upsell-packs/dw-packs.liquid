@@ -73,11 +73,11 @@
 
 <style>
   #dwp-{{ uid }}{--a:{{ s.accent }};--b:{{ s.badge_color }};--g:#00a650;--t:rgba(0,0,0,.9);--m:rgba(0,0,0,.55);--l:#e6e6e6;
-    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--t);background:#fff;border:1px solid var(--l);border-radius:10px;padding:16px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--t);background:#fff;border:1px solid var(--l);border-radius:12px;padding:18px 16px 16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
   #dwp-{{ uid }} *{box-sizing:border-box}
-  #dwp-{{ uid }} .dwp-h{font-size:17px;font-weight:600;margin:0}
-  #dwp-{{ uid }} .dwp-sub{font-size:13px;color:var(--m);margin:2px 0 12px}
-  #dwp-{{ uid }} .dwp-opt{position:relative;display:block;border:1.5px solid var(--l);border-radius:8px;padding:12px;margin-top:10px;cursor:pointer;transition:border-color .15s,background .15s}
+  #dwp-{{ uid }} .dwp-h{font-size:18px;font-weight:700;margin:0;line-height:1.25}
+  #dwp-{{ uid }} .dwp-sub{font-size:13px;color:var(--m);margin:4px 0 6px}
+  #dwp-{{ uid }} .dwp-opt{position:relative;display:block;border:1.5px solid var(--l);border-radius:8px;padding:14px 12px;margin-top:16px;cursor:pointer;transition:border-color .15s,background .15s}
   #dwp-{{ uid }} .dwp-opt input[type=radio]{position:absolute;opacity:0;pointer-events:none}
   #dwp-{{ uid }} .dwp-opt.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 6%,#fff)}
   #dwp-{{ uid }} .dwp-row{display:flex;align-items:center;gap:12px}
@@ -101,18 +101,16 @@
   #dwp-{{ uid }} .dwp-opt.on .dwp-sizes{display:flex}
   #dwp-{{ uid }} .dwp-sizes label{flex:1 1 30%;font-size:11px;color:var(--m);cursor:pointer}
   #dwp-{{ uid }} .dwp-sizes select{display:block;width:100%;margin-top:3px;padding:8px 6px;border:1px solid #cfcfcf;border-radius:6px;font-size:14px;background:#fff;color:var(--t)}
-  #dwp-{{ uid }} .dwp-sum{margin-top:14px;padding:12px 14px;border-radius:8px;background:#f5f5f5}
-  #dwp-{{ uid }} .dwp-sum-row{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
-  #dwp-{{ uid }} .dwp-sum-tot{font-size:24px;font-weight:600}
-  #dwp-{{ uid }} .dwp-cuo{font-size:14px;margin-top:4px;color:var(--t)}
+  #dwp-{{ uid }} .dwp-sum{margin-top:20px;padding:18px 12px 4px;border-top:1px solid var(--l);text-align:center}
+  #dwp-{{ uid }} .dwp-sum-lbl{font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--m)}
+  #dwp-{{ uid }} .dwp-sum-old{font-size:14px;color:var(--m);text-decoration:line-through;margin-top:6px;min-height:17px}
+  #dwp-{{ uid }} .dwp-sum-tot{display:block;font-size:34px;font-weight:700;line-height:1.1;letter-spacing:-.5px;margin-top:2px}
+  #dwp-{{ uid }} .dwp-cuo{font-size:15px;margin-top:8px;color:var(--t)}
   #dwp-{{ uid }} .dwp-cuo b{color:var(--g);font-weight:600}
-  #dwp-{{ uid }} .dwp-sum-save{font-size:13px;color:var(--g);font-weight:600;margin-top:2px}
-  #dwp-{{ uid }} .dwp-ship{display:flex;align-items:center;gap:6px;color:var(--g);font-weight:600;font-size:14px;margin-top:14px}
-  #dwp-{{ uid }} .dwp-btn{display:block;width:100%;border:0;border-radius:6px;background:var(--a);color:#fff;font-size:16px;font-weight:600;padding:15px;margin-top:12px;cursor:pointer;font-family:inherit}
+  #dwp-{{ uid }} .dwp-sum-save{display:inline-block;margin-top:10px;background:#e6f7ee;color:var(--g);font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px}
+  #dwp-{{ uid }} .dwp-btn{display:block;width:100%;border:0;border-radius:6px;background:var(--a);color:#fff;font-size:16px;font-weight:600;padding:16px;margin-top:16px;cursor:pointer;letter-spacing:.2px;font-family:inherit}
   #dwp-{{ uid }} .dwp-btn[disabled]{opacity:.6;cursor:wait}
-  #dwp-{{ uid }} .dwp-total{display:flex;justify-content:space-between;font-size:14px;margin-top:12px}
-  #dwp-{{ uid }} .dwp-total b{font-size:16px}
-  #dwp-{{ uid }} .dwp-trust{font-size:12px;color:var(--m);text-align:center;margin-top:10px}
+  #dwp-{{ uid }} .dwp-trust{font-size:12px;color:var(--m);text-align:center;margin-top:12px}
   #dwp-{{ uid }} .dwp-err{display:none;color:#e23c3c;font-size:13px;margin-top:8px;text-align:center}
 </style>
 
@@ -158,9 +156,10 @@
         assign sel_tot = tot
         assign sel_cuota = cuota
         assign sel_save = old | minus: tot
+        assign sel_old = old
       endif
     -%}
-    <div class="dwp-opt{% if n == def %} on{% endif %}" data-n="{{ n }}" role="radio" data-tot="{{ tot | money_without_trailing_zeros | escape }}" data-cuota="{{ cuota | money_without_trailing_zeros | escape }}" data-save="{% if old > tot %}{{ old | minus: tot | money_without_trailing_zeros | escape }}{% endif %}">
+    <div class="dwp-opt{% if n == def %} on{% endif %}" data-n="{{ n }}" role="radio" data-tot="{{ tot | money_without_trailing_zeros | escape }}" data-cuota="{{ cuota | money_without_trailing_zeros | escape }}" data-old="{% if old > tot %}{{ old | money_without_trailing_zeros | escape }}{% endif %}" data-save="{% if old > tot %}{{ old | minus: tot | money_without_trailing_zeros | escape }}{% endif %}">
       <input type="radio" name="dwp-{{ uid }}" value="{{ n }}" {% if n == def %}checked{% endif %}>
       {%- if badge != blank -%}<span class="dwp-badge{% if n == 3 %} alt{% endif %}">{{ badge }}</span>{%- endif -%}
       <div class="dwp-row">
@@ -172,7 +171,7 @@
         <div class="dwp-info">
           <div class="dwp-name">{{ label }}</div>
           <div class="dwp-note">
-            {%- if n > 1 -%}{{ per | money_without_trailing_zeros }} c/u · <b>Ahorrás {{ save | money_without_trailing_zeros }}</b>{%- else -%}{{ note }}{%- endif -%}
+            {%- if n > 1 -%}{{ per | money_without_trailing_zeros }} c/u<br><b>Ahorrás {{ save | money_without_trailing_zeros }}</b>{%- else -%}{{ note }}{%- endif -%}
           </div>
         </div>
         <div class="dwp-pr">
@@ -198,14 +197,15 @@
   {%- endfor -%}
 
   <div class="dwp-sum" aria-live="polite">
-    <div class="dwp-sum-row"><span>Total</span><b class="dwp-sum-tot">{{ sel_tot | money_without_trailing_zeros }}</b></div>
+    <div class="dwp-sum-lbl">Total a pagar</div>
+    <div class="dwp-sum-old">{% if sel_save > 0 %}{{ sel_old | money_without_trailing_zeros }}{% endif %}</div>
+    <b class="dwp-sum-tot">{{ sel_tot | money_without_trailing_zeros }}</b>
     {%- if s.show_installments -%}
       <div class="dwp-cuo">💳 <b>{{ cq }} {{ s.installments_text }}</b> de <b class="dwp-sum-c">{{ sel_cuota | money_without_trailing_zeros }}</b></div>
     {%- endif -%}
-    <div class="dwp-sum-save"{% if sel_save <= 0 %} style="display:none"{% endif %}>Ahorrás <span>{{ sel_save | money_without_trailing_zeros }}</span></div>
+    <div><span class="dwp-sum-save"{% if sel_save <= 0 %} style="display:none"{% endif %}>Ahorrás <span>{{ sel_save | money_without_trailing_zeros }}</span></span></div>
   </div>
 
-  {%- if s.shipping_text != blank -%}<div class="dwp-ship">🚚 {{ s.shipping_text }}</div>{%- endif -%}
   <button type="button" class="dwp-btn" data-variant="{{ v.id }}" {% unless p.available %}disabled{% endunless %}>
     {%- if p.available -%}{{ s.button_text }}{%- else -%}Agotado{%- endif -%}
   </button>
@@ -218,10 +218,11 @@
   var box=document.getElementById('dwp-{{ uid }}'); if(!box||box.dataset.ready) return; box.dataset.ready=1;
   var opts=box.querySelectorAll('.dwp-opt'), btn=box.querySelector('.dwp-btn'), err=box.querySelector('.dwp-err');
   var root=(window.Shopify&&Shopify.routes&&Shopify.routes.root)||'/';
-  var tEl=box.querySelector('.dwp-sum-tot'), cEl=box.querySelector('.dwp-sum-c'), sEl=box.querySelector('.dwp-sum-save');
+  var tEl=box.querySelector('.dwp-sum-tot'), cEl=box.querySelector('.dwp-sum-c'), sEl=box.querySelector('.dwp-sum-save'), oEl=box.querySelector('.dwp-sum-old');
   function upd(o){
     if(tEl)tEl.textContent=o.dataset.tot;
     if(cEl)cEl.textContent=o.dataset.cuota;
+    if(oEl)oEl.textContent=o.dataset.old;
     if(sEl){if(o.dataset.save){sEl.style.display='';sEl.querySelector('span').textContent=o.dataset.save;}else{sEl.style.display='none';}}
   }
   function cur(){for(var i=0;i<opts.length;i++){if(opts[i].querySelector('input').checked)return opts[i];}return opts[0];}
@@ -286,7 +287,6 @@
     { "type": "checkbox", "id": "show_sizes", "label": "Elegir talle de cada conjunto", "default": true },
     { "type": "text", "id": "button_text", "label": "Texto del botón", "default": "Comprar ahora" },
     { "type": "select", "id": "after_add", "label": "Después de agregar, ir a", "options": [ { "value": "checkout", "label": "Pagar (checkout)" }, { "value": "cart", "label": "Carrito" } ], "default": "checkout" },
-    { "type": "text", "id": "shipping_text", "label": "Texto de envío", "default": "Envío gratis a todo el país" },
     { "type": "text", "id": "trust_text", "label": "Texto de confianza", "default": "🛡️ Compra segura · Pago protegido" },
     { "type": "header", "content": "Colores" },
     { "type": "color", "id": "accent", "label": "Botón y selección", "default": "#3483fa" },

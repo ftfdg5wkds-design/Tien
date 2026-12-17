@@ -1,0 +1,146 @@
+{%- comment -%}
+  DEWCLOTHES — Pop-up de últimas ventas (prueba social)
+  Cada venta es un bloque que se carga desde Personalizar con datos de pedidos reales.
+  Muestra solo nombre + inicial del apellido, para cuidar la privacidad del cliente.
+  La persona lo puede cerrar con la X y no vuelve a aparecer en esa visita.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign uid = section.id
+  assign total = 0
+  for b in section.blocks
+    if b.settings.name != blank
+      assign total = total | plus: 1
+    endif
+  endfor
+-%}
+
+{%- if total > 0 -%}
+<style>
+  #dwv-{{ uid }}{position:fixed;z-index:60;bottom:{{ s.bottom }}px;{{ s.side }}:16px;width:340px;max-width:calc(100vw - 24px);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;pointer-events:none}
+  #dwv-{{ uid }} .dwv-card{position:relative;display:flex;align-items:center;gap:12px;background:#fff;color:#111;border:1px solid rgba(0,0,0,.08);border-radius:14px;padding:10px 34px 10px 10px;box-shadow:0 10px 30px rgba(0,0,0,.14);text-decoration:none!important;opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+  #dwv-{{ uid }}.is-on .dwv-card{opacity:1;transform:none;pointer-events:auto}
+  #dwv-{{ uid }} .dwv-img{flex:0 0 56px;width:56px;height:56px;border-radius:10px;overflow:hidden;background:#f2f2f2}
+  #dwv-{{ uid }} .dwv-img img{width:100%;height:100%;object-fit:cover;display:block}
+  #dwv-{{ uid }} .dwv-tx{min-width:0;font-size:13px;line-height:1.35}
+  #dwv-{{ uid }} .dwv-who{margin:0;color:#111}
+  #dwv-{{ uid }} .dwv-who b{font-weight:700}
+  #dwv-{{ uid }} .dwv-what{margin:1px 0 3px;color:#444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #dwv-{{ uid }} .dwv-what b{color:#111;font-weight:600}
+  #dwv-{{ uid }} .dwv-ok{display:flex;align-items:center;gap:5px;font-size:11px;color:#1a9e55;font-weight:600}
+  #dwv-{{ uid }} .dwv-ok svg{width:13px;height:13px;flex:0 0 13px}
+  #dwv-{{ uid }} .dwv-ok span{color:#888;font-weight:400}
+  #dwv-{{ uid }} .dwv-x{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:#999;font-size:16px;line-height:24px;text-align:center;cursor:pointer;padding:0}
+  #dwv-{{ uid }} .dwv-x:hover{background:#f1f1f1;color:#111}
+  #dwv-{{ uid }} .dwv-data{display:none}
+  {%- unless s.mobile %}
+  @media(max-width:749px){#dwv-{{ uid }}{display:none!important}}
+  {%- endunless %}
+  @media(max-width:749px){#dwv-{{ uid }}{ {{ s.side }}:12px;bottom:{{ s.bottom }}px}}
+  @media(prefers-reduced-motion:reduce){#dwv-{{ uid }} .dwv-card{transition:none}}
+</style>
+
+<div id="dwv-{{ uid }}" class="dwv" aria-live="polite"
+  data-delay="{{ s.delay }}" data-show="{{ s.show_time }}" data-gap="{{ s.gap }}" data-max="{{ s.max_per_visit }}"
+  data-design="{% if request.design_mode %}1{% endif %}">
+  <ul class="dwv-data">
+    {%- for b in section.blocks -%}
+      {%- if b.settings.name != blank -%}
+        {%- assign pr = b.settings.product -%}
+        <li {{ b.shopify_attributes }}
+          data-n="{{ b.settings.name | escape }}"
+          data-c="{{ b.settings.city | escape }}"
+          data-w="{{ b.settings.when | escape }}"
+          data-t="{% if pr != blank %}{{ pr.title | escape }}{% else %}{{ b.settings.product_text | escape }}{% endif %}"
+          data-u="{% if pr != blank %}{{ pr.url }}{% endif %}"
+          data-i="{% if pr != blank and pr.featured_image %}{{ pr.featured_image | image_url: width: 160 }}{% endif %}"></li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+  <a class="dwv-card" href="#">
+    <div class="dwv-img"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="56" height="56"></div>
+    <div class="dwv-tx">
+      <p class="dwv-who"></p>
+      <p class="dwv-what"></p>
+      <div class="dwv-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>{{ s.verified_text }}<span class="dwv-when"></span></div>
+    </div>
+    <button type="button" class="dwv-x" aria-label="Cerrar">&times;</button>
+  </a>
+</div>
+
+<script>
+(function(){
+  var root=document.getElementById('dwv-{{ uid }}');if(!root)return;
+  var design=root.getAttribute('data-design')==='1', key='dwv-closed';
+  try{if(!design&&sessionStorage.getItem(key))return;}catch(e){}
+  var items=[].slice.call(root.querySelectorAll('.dwv-data li')).map(function(li){return{n:li.dataset.n,c:li.dataset.c,w:li.dataset.w,t:li.dataset.t,u:li.dataset.u,i:li.dataset.i};});
+  if(!items.length)return;
+  var card=root.querySelector('.dwv-card'),img=card.querySelector('img'),who=card.querySelector('.dwv-who'),what=card.querySelector('.dwv-what'),when=card.querySelector('.dwv-when');
+  var delay=+root.dataset.delay*1000,show=+root.dataset.show*1000,gap=+root.dataset.gap*1000,max=+root.dataset.max;
+  if(design){delay=1000;max=999;}
+  var verb={{ s.verb | json }},from={{ s.from_word | json }},i=0,count=0,timer=null,closed=false;
+  function esc(t){var d=document.createElement('div');d.textContent=t||'';return d.innerHTML;}
+  function short(n){var p=(n||'').trim().split(/\s+/);return p.length>1?p[0]+' '+p[1].charAt(0).toUpperCase()+'.':p[0];}
+  function fill(it){
+    who.innerHTML='<b>'+esc(short(it.n))+'</b>'+(it.c?' '+esc(from)+' '+esc(it.c):'');
+    what.innerHTML=esc(verb)+' <b>'+esc(it.t)+'</b>';
+    when.textContent=it.w?' · '+it.w:'';
+    if(it.i){img.src=it.i;img.alt=it.t||'';img.parentNode.style.display='';}else{img.parentNode.style.display='none';}
+    card.setAttribute('href',it.u||'#');
+  }
+  function next(){
+    if(closed||count>=max)return;
+    fill(items[i%items.length]);i++;count++;
+    root.classList.add('is-on');
+    timer=setTimeout(function(){root.classList.remove('is-on');timer=setTimeout(next,gap);},show);
+  }
+  card.addEventListener('click',function(e){if(card.getAttribute('href')==='#')e.preventDefault();});
+  root.querySelector('.dwv-x').addEventListener('click',function(e){
+    e.preventDefault();e.stopPropagation();closed=true;clearTimeout(timer);root.classList.remove('is-on');
+    try{if(!design)sessionStorage.setItem(key,'1');}catch(er){}
+  });
+  card.addEventListener('mouseenter',function(){if(timer&&root.classList.contains('is-on')){clearTimeout(timer);timer=null;}});
+  card.addEventListener('mouseleave',function(){if(!timer&&!closed&&root.classList.contains('is-on')){timer=setTimeout(function(){root.classList.remove('is-on');timer=setTimeout(next,gap);},2000);}});
+  timer=setTimeout(next,delay);
+})();
+</script>
+{%- elsif request.design_mode -%}
+  <div style="padding:16px;margin:10px;border:1px dashed #999;border-radius:10px;text-align:center;font:14px sans-serif">Pop-up de ventas: agregá ventas reales con «Agregar bloque» → «Venta».</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Pop-up ventas DEWCLOTHES",
+  "settings": [
+    { "type": "paragraph", "content": "Cada venta es un bloque: tocá «Agregar bloque» → «Venta» y cargá los datos de un pedido real (Pedidos en tu Shopify). Se muestra solo el nombre y la inicial del apellido." },
+    { "type": "header", "content": "Textos" },
+    { "type": "text", "id": "from_word", "label": "Palabra antes de la ciudad", "default": "de" },
+    { "type": "text", "id": "verb", "label": "Palabra antes del producto", "default": "compró" },
+    { "type": "text", "id": "verified_text", "label": "Texto del sello", "default": "Compra verificada" },
+    { "type": "header", "content": "Tiempos" },
+    { "type": "range", "id": "delay", "label": "Aparece por primera vez a los", "min": 2, "max": 60, "step": 1, "unit": "s", "default": 8 },
+    { "type": "range", "id": "show_time", "label": "Tiempo que queda visible", "min": 3, "max": 15, "step": 1, "unit": "s", "default": 6 },
+    { "type": "range", "id": "gap", "label": "Pausa entre una y otra", "min": 5, "max": 90, "step": 1, "unit": "s", "default": 20 },
+    { "type": "range", "id": "max_per_visit", "label": "Máximo de avisos por visita", "min": 1, "max": 30, "step": 1, "default": 5 },
+    { "type": "header", "content": "Posición" },
+    { "type": "select", "id": "side", "label": "Lado", "options": [ { "value": "left", "label": "Abajo a la izquierda" }, { "value": "right", "label": "Abajo a la derecha" } ], "default": "left" },
+    { "type": "range", "id": "bottom", "label": "Distancia desde abajo", "min": 8, "max": 160, "step": 4, "unit": "px", "default": 16, "info": "Subilo si tapa algún botón fijo de abajo." },
+    { "type": "checkbox", "id": "mobile", "label": "Mostrar en celular", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "venta",
+      "name": "Venta",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Nombre del cliente", "info": "Ej: María González (se verá «María G.»)" },
+        { "type": "text", "id": "city", "label": "Ciudad o provincia", "info": "Ej: Córdoba" },
+        { "type": "product", "id": "product", "label": "Producto que compró" },
+        { "type": "text", "id": "product_text", "label": "Texto del producto (si no elegís uno arriba)" },
+        { "type": "text", "id": "when", "label": "Cuándo (opcional)", "info": "Ej: 15/12. Mejor la fecha que «hace 5 minutos», que con los días deja de ser cierto." }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Pop-up ventas DEWCLOTHES" } ]
+}
+{% endschema %}

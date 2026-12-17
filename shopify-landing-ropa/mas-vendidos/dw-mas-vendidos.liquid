@@ -129,7 +129,7 @@
     { "type": "range", "id": "installments", "label": "Cantidad de cuotas", "min": 1, "max": 12, "step": 1, "default": 3 },
     { "type": "text", "id": "shipping_text", "label": "Texto de envío", "default": "Envío gratis", "info": "Vacío = no se muestra." },
     { "type": "header", "content": "Diseño" },
-    { "type": "range", "id": "cols_mobile", "label": "Columnas en celular", "min": 1, "max": 2, "step": 1, "default": 2 },
+    { "type": "select", "id": "cols_mobile", "label": "Columnas en celular", "options": [ { "value": "1", "label": "1 columna" }, { "value": "2", "label": "2 columnas" } ], "default": "2" },
     { "type": "range", "id": "cols_desktop", "label": "Columnas en computadora", "min": 2, "max": 6, "step": 1, "default": 4 },
     { "type": "select", "id": "ratio", "label": "Forma de las fotos", "options": [ { "value": "1/1", "label": "Cuadrada" }, { "value": "3/4", "label": "Vertical" } ], "default": "3/4" },
     { "type": "checkbox", "id": "hover_image", "label": "Mostrar segunda foto al pasar el mouse", "default": true },

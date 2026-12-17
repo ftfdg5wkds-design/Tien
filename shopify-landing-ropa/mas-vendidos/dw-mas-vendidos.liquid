@@ -1,0 +1,141 @@
+{%- comment -%}
+  DEWCLOTHES — "Productos que podrían interesarte" / Más vendidos
+  Sección con fondo negro para el final de la página de producto.
+  Elegís los productos a mano o una colección, y cuántos mostrar. Cada tarjeta lleva al producto.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign uid = section.id
+  assign show = true
+  if s.only_product != blank and product != blank and s.only_product.id != product.id
+    assign show = false
+  endif
+  if s.source == 'collection' and s.collection != blank
+    assign list = s.collection.products
+  else
+    assign list = s.products
+  endif
+  assign cq = s.installments | default: 3
+  if cq < 1
+    assign cq = 1
+  endif
+  assign shown = 0
+-%}
+
+{%- if show -%}
+<style>
+  #dwm-{{ uid }}{--bd:{{ s.badge_color }};--g:#3fd17a;background:#000;color:#fff;padding:{{ s.pad }}px 14px;font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  #dwm-{{ uid }} *{box-sizing:border-box}
+  #dwm-{{ uid }} .dwm-in{max-width:1200px;margin:0 auto}
+  #dwm-{{ uid }} .dwm-head{text-align:center;margin-bottom:22px}
+  #dwm-{{ uid }} .dwm-eye{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 14px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+  #dwm-{{ uid }} .dwm-eye i{width:6px;height:6px;border-radius:50%;background:#fff;display:block}
+  #dwm-{{ uid }} .dwm-t{font-size:clamp(22px,5.5vw,34px);line-height:1.15;font-weight:800;margin:12px 0 6px;color:#fff;letter-spacing:-.3px}
+  #dwm-{{ uid }} .dwm-sub{font-size:14px;color:rgba(255,255,255,.65);margin:0}
+  #dwm-{{ uid }} .dwm-line{width:44px;height:3px;background:#fff;border-radius:3px;margin:14px auto 0}
+  #dwm-{{ uid }} .dwm-grid{display:grid;grid-template-columns:repeat({{ s.cols_mobile }},minmax(0,1fr));gap:12px}
+  @media(min-width:750px){#dwm-{{ uid }} .dwm-grid{grid-template-columns:repeat({{ s.cols_desktop }},minmax(0,1fr));gap:18px}}
+  #dwm-{{ uid }} .dwm-c{position:relative;display:flex;flex-direction:column;background:#111;border:1px solid rgba(255,255,255,.14);border-radius:12px;overflow:hidden;text-decoration:none!important;color:#fff!important;transition:transform .2s,border-color .2s}
+  #dwm-{{ uid }} .dwm-c:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.5)}
+  #dwm-{{ uid }} .dwm-img{position:relative;aspect-ratio:{{ s.ratio }};background:#fff;overflow:hidden}
+  #dwm-{{ uid }} .dwm-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s}
+  #dwm-{{ uid }} .dwm-img .dwm-2{opacity:0}
+  #dwm-{{ uid }} .dwm-c:hover .dwm-2{opacity:1}
+  #dwm-{{ uid }} .dwm-badge{position:absolute;top:8px;left:8px;z-index:2;background:var(--bd);color:#fff;font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;border-radius:3px;padding:3px 7px}
+  #dwm-{{ uid }} .dwm-b{padding:12px 12px 14px;display:flex;flex-direction:column;flex:1}
+  #dwm-{{ uid }} .dwm-n{font-size:13px;line-height:1.3;font-weight:500;margin:0 0 8px;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+  #dwm-{{ uid }} .dwm-old{font-size:12px;color:rgba(255,255,255,.5);text-decoration:line-through;min-height:15px}
+  #dwm-{{ uid }} .dwm-p{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}
+  #dwm-{{ uid }} .dwm-p b{font-size:20px;font-weight:700;line-height:1.1}
+  #dwm-{{ uid }} .dwm-p span{font-size:12px;font-weight:700;color:var(--g)}
+  #dwm-{{ uid }} .dwm-cuo{font-size:12px;color:rgba(255,255,255,.75);margin-top:4px}
+  #dwm-{{ uid }} .dwm-cuo b{color:var(--g);font-weight:600}
+  #dwm-{{ uid }} .dwm-ship{font-size:12px;font-weight:700;color:var(--g);margin-top:4px}
+  #dwm-{{ uid }} .dwm-btn{margin-top:auto;padding-top:12px}
+  #dwm-{{ uid }} .dwm-btn span{display:block;text-align:center;border:1.5px solid #fff;border-radius:6px;padding:9px 6px;font-size:13px;font-weight:700;letter-spacing:.3px;transition:background .2s,color .2s}
+  #dwm-{{ uid }} .dwm-c:hover .dwm-btn span{background:#fff;color:#000}
+  #dwm-{{ uid }} .dwm-empty{border:1px dashed rgba(255,255,255,.4);border-radius:10px;padding:22px;text-align:center;font-size:14px;color:rgba(255,255,255,.75)}
+</style>
+
+<div id="dwm-{{ uid }}" class="dwm">
+  <div class="dwm-in">
+    <div class="dwm-head">
+      {%- if s.eyebrow != blank -%}<span class="dwm-eye"><i></i>{{ s.eyebrow }}<i></i></span>{%- endif -%}
+      {%- if s.title != blank -%}<h2 class="dwm-t">{{ s.title }}</h2>{%- endif -%}
+      {%- if s.subtitle != blank -%}<p class="dwm-sub">{{ s.subtitle }}</p>{%- endif -%}
+      <div class="dwm-line"></div>
+    </div>
+
+    <div class="dwm-grid">
+      {%- for p in list -%}
+        {%- if shown >= s.count -%}{%- break -%}{%- endif -%}
+        {%- if product != blank and p.id == product.id -%}{%- continue -%}{%- endif -%}
+        {%- assign shown = shown | plus: 1 -%}
+        {%- assign v = p.selected_or_first_available_variant -%}
+        {%- assign off = 0 -%}
+        {%- if v.compare_at_price > v.price -%}
+          {%- assign off = v.compare_at_price | minus: v.price | times: 100 | divided_by: v.compare_at_price | floor -%}
+        {%- endif -%}
+        <a class="dwm-c" href="{{ p.url }}">
+          <div class="dwm-img">
+            {%- if shown <= s.badge_count and s.badge_text != blank -%}<span class="dwm-badge">{{ s.badge_text }}</span>{%- endif -%}
+            {%- if p.featured_media -%}
+              {{ p.featured_media | image_url: width: 600 | image_tag: alt: p.title, loading: 'lazy', sizes: '(min-width: 750px) 25vw, 50vw', widths: '300,450,600' }}
+              {%- if s.hover_image and p.media[1] -%}
+                {{ p.media[1] | image_url: width: 600 | image_tag: alt: p.title, loading: 'lazy', class: 'dwm-2', sizes: '(min-width: 750px) 25vw, 50vw', widths: '300,450,600' }}
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+          <div class="dwm-b">
+            <p class="dwm-n">{{ p.title }}</p>
+            <div class="dwm-old">{% if off > 0 %}{{ v.compare_at_price | money_without_trailing_zeros }}{% endif %}</div>
+            <div class="dwm-p"><b>{{ v.price | money_without_trailing_zeros }}</b>{% if off > 0 %}<span>{{ off }}% OFF</span>{% endif %}</div>
+            {%- if s.show_installments -%}<div class="dwm-cuo">en <b>{{ cq }} cuotas sin interés</b> de {{ v.price | divided_by: cq | money_without_trailing_zeros }}</div>{%- endif -%}
+            {%- if s.shipping_text != blank -%}<div class="dwm-ship">{{ s.shipping_text }}</div>{%- endif -%}
+            {%- if s.button_text != blank -%}<div class="dwm-btn"><span>{{ s.button_text }}</span></div>{%- endif -%}
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+
+    {%- if shown == 0 and request.design_mode -%}
+      <div class="dwm-empty">Elegí los productos (o una colección) en la configuración de esta sección.</div>
+    {%- endif -%}
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Más vendidos DEWCLOTHES",
+  "settings": [
+    { "type": "header", "content": "Productos" },
+    { "type": "select", "id": "source", "label": "De dónde salen los productos", "options": [ { "value": "manual", "label": "Elegirlos a mano" }, { "value": "collection", "label": "De una colección" } ], "default": "manual" },
+    { "type": "product_list", "id": "products", "label": "Productos (si elegís a mano)", "limit": 24 },
+    { "type": "collection", "id": "collection", "label": "Colección (si elegís colección)" },
+    { "type": "range", "id": "count", "label": "Cantidad de productos a mostrar", "min": 1, "max": 24, "step": 1, "default": 8 },
+    { "type": "header", "content": "Textos" },
+    { "type": "text", "id": "eyebrow", "label": "Etiqueta de arriba", "default": "Lo más elegido" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Productos que podrían interesarte" },
+    { "type": "text", "id": "subtitle", "label": "Subtítulo", "default": "Los favoritos de la comunidad DEWCLOTHES" },
+    { "type": "text", "id": "button_text", "label": "Botón de cada producto", "default": "Ver producto", "info": "Vacío = sin botón (igual se puede tocar la tarjeta)." },
+    { "type": "header", "content": "Cartel MÁS VENDIDO" },
+    { "type": "text", "id": "badge_text", "label": "Texto del cartel", "default": "MÁS VENDIDO" },
+    { "type": "range", "id": "badge_count", "label": "Mostrar el cartel en los primeros", "min": 0, "max": 24, "step": 1, "default": 4, "unit": "prod" },
+    { "type": "color", "id": "badge_color", "label": "Color del cartel", "default": "#ff7733" },
+    { "type": "header", "content": "Precio" },
+    { "type": "checkbox", "id": "show_installments", "label": "Mostrar cuotas sin interés", "default": true },
+    { "type": "range", "id": "installments", "label": "Cantidad de cuotas", "min": 1, "max": 12, "step": 1, "default": 3 },
+    { "type": "text", "id": "shipping_text", "label": "Texto de envío", "default": "Envío gratis", "info": "Vacío = no se muestra." },
+    { "type": "header", "content": "Diseño" },
+    { "type": "range", "id": "cols_mobile", "label": "Columnas en celular", "min": 1, "max": 2, "step": 1, "default": 2 },
+    { "type": "range", "id": "cols_desktop", "label": "Columnas en computadora", "min": 2, "max": 6, "step": 1, "default": 4 },
+    { "type": "select", "id": "ratio", "label": "Forma de las fotos", "options": [ { "value": "1/1", "label": "Cuadrada" }, { "value": "3/4", "label": "Vertical" } ], "default": "3/4" },
+    { "type": "checkbox", "id": "hover_image", "label": "Mostrar segunda foto al pasar el mouse", "default": true },
+    { "type": "range", "id": "pad", "label": "Espacio arriba y abajo", "min": 16, "max": 80, "step": 4, "unit": "px", "default": 40 },
+    { "type": "product", "id": "only_product", "label": "Mostrar solo en este producto (opcional)", "info": "Vacío = aparece en todos los productos." }
+  ],
+  "presets": [ { "name": "Más vendidos DEWCLOTHES" } ]
+}
+{% endschema %}
